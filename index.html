@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Moi, psy ?</title>
+<meta name="claude:search" content="Web app mobile du podcast Moi, psy ?, installable sur l’écran d’accueil. On y écoute les épisodes, écrit une lettre anonyme, note son humeur dans un baromètre et démonte des idées reçues sur la santé mentale. Fond vert forêt, accents terracotta et crème, titres en serif, motifs inspirés du pagne.">
+<meta name="description" content="Moi, psy ? — le podcast qui explore la psychologie du quotidien, les émotions et les petites (grandes) victoires. Épisodes, lettres anonymes, baromètre d’humeur.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16291f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Moi, psy ?">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* VOICE: chaleureux, calme, sans jugement — une app d’écoute, pas de soin
+   IDEA: une radio de quartier à Kinshasa le soir — pagne, soleil couchant, bulle de parole
+   PICTURE: soleil terracotta + bulle « ? » + arcs de wax sur vert forêt
+   COLOUR and TYPE: vert forêt (fond), crème (texte), terracotta (accent), argile ; Fraunces + Karla
+   LAYOUT: app mobile plein écran, onglets en bas, une colonne de 560px max */
+@font-face{font-family:Fraunces;src:url(fraunces-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fraunces-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fraunces-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Karla;src:url(karla-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Karla;src:url(karla-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#16291f;--card:#1f382b;--card2:#26432f;--line:rgba(244,234,217,.13);--ink:#f4ead9;--mute:#c4b9a6;--terra:#c4673f;--clay:#e0a77f;--serif:Fraunces,Georgia,serif;--sans:Karla,system-ui,sans-serif;--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:32px}h3{font-size:20px}
+p{margin:0}a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:8px}
+.app{max-width:560px;margin:0 auto;min-height:100dvh;padding:calc(var(--top) + 8px) 18px calc(var(--bot) + 96px)}
+.view{display:none;animation:in .35s ease both}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.muted{color:var(--mute)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--terra);color:#fff8ef;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.stack{display:grid;gap:14px}
+.head{display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.logo{font-family:var(--serif);font-size:20px;font-weight:600;text-decoration:none}
+.logo b{color:var(--clay);font-weight:600}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center}
+.demo{font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:8px 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="head">
+  <a class="logo" href="#accueil">Moi, psy <b>?</b></a>
+  <button class="iconbtn" id="infoBtn" aria-label="À propos">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+  </button>
+</header>
+
+<!-- ============ ACCUEIL ============ -->
+<style>
+.hero{position:relative;border-radius:28px;overflow:hidden;background:#1b3226;aspect-ratio:1/1.02;margin-top:6px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:absolute;left:22px;right:22px;bottom:22px}
+.greet{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--clay);min-height:1.3em}
+.hero h1{font-size:clamp(40px,12vw,52px);margin:2px 0 8px}
+.tag{font-size:16px;max-width:30ch;color:var(--ink)}
+.ep{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
+.ep .art{width:64px;height:64px;border-radius:16px;background:var(--terra);display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:#fff8ef}
+.kicker{font-size:13px;color:var(--clay);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;min-height:120px;position:relative}
+.tile svg{width:28px;height:28px;color:var(--clay)}
+.tile h3{font-size:18px;margin-top:22px}
+.tile p{font-size:14px;color:var(--mute);margin-top:4px}
+.tile.wide{grid-column:1/-1;min-height:0;display:flex;gap:14px;align-items:center}
+.tile.wide h3{margin:0}
+.install{display:none}
+.install.show{display:flex}
+</style>
+<section class="view" id="v-accueil">
+  <div class="hero">
+    <svg viewBox="0 0 400 408" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="sun" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#d9804f"/><stop offset="1" stop-color="#b2552f"/></radialGradient>
+        <pattern id="wax" width="40" height="40" patternUnits="userSpaceOnUse">
+          <circle cx="20" cy="20" r="11" fill="none" stroke="#e0a77f" stroke-opacity=".22" stroke-width="3"/>
+          <circle cx="20" cy="20" r="3.5" fill="#e0a77f" fill-opacity=".28"/>
+          <path d="M0 0h8v8H0zM32 32h8v8h-8z" fill="#c4673f" fill-opacity=".22"/>
+        </pattern>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#1b3226" stop-opacity="0"/><stop offset=".82" stop-color="#1b3226" stop-opacity=".96"/></linearGradient>
+      </defs>
+      <rect width="400" height="408" fill="url(#wax)"/>
+      <g fill="none" stroke-linecap="round" transform="translate(260 120)">
+        <path d="M-130 0a130 130 0 0 1 260 0" stroke="#f4ead9" stroke-opacity=".16" stroke-width="12"/>
+        <path d="M-100 0a100 100 0 0 1 200 0" stroke="#e0a77f" stroke-opacity=".42" stroke-width="10"/>
+      </g>
+      <circle cx="260" cy="120" r="72" fill="url(#sun)"/>
+      <path d="M212 96a48 48 0 0 1 56-32" fill="none" stroke="#f0b48a" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+      <g transform="translate(70 52) scale(.85)">
+        <path d="M0 0h86a18 18 0 0 1 18 18v44a18 18 0 0 1-18 18H70l4 20-22-20H0a18 18 0 0 1-18-18V18A18 18 0 0 1 0 0z" fill="#f4ead9"/>
+        <text x="43" y="58" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="52" fill="#c4673f">?</text>
+      </g>
+      <rect width="400" height="408" fill="url(#fade)"/>
+    </svg>
+    <div class="txt">
+      <p class="greet" id="greet">Mbote,</p>
+      <h1>Moi, psy ?</h1>
+      <p class="tag">Un podcast qui explore la psychologie du quotidien, les émotions et les petites (grandes) victoires.</p>
+    </div>
+  </div>
+
+  <div class="stack" style="margin-top:16px">
+    <a class="card ep" href="#episodes" style="text-decoration:none">
+      <div class="art">S2</div>
+      <div>
+        <p class="kicker">Nouvel épisode · Saison 2</p>
+        <h3 style="margin-top:4px">Organiser son repos sous toutes ses formes</h3>
+      </div>
+    </a>
+
+    <div class="tiles">
+      <a class="tile" href="#lettres">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <h3>Écrire une lettre</h3><p>Anonyme, sans jugement</p>
+      </a>
+      <a class="tile" href="#humeur">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+        <h3>Ma météo</h3><p>Comment je me sens</p>
+      </a>
+      <a class="tile wide" href="#idees">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+        <div><h3>Idées reçues</h3><p>On démonte les clichés sur la santé mentale</p></div>
+      </a>
+      <button class="tile wide install" id="installBtn" style="width:100%;text-align:left;color:inherit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v8M8.5 11.5 12 15l3.5-3.5"/></svg>
+        <div><h3>Installer l’app</h3><p id="installHint">Ajoute « Moi, psy ? » à ton écran d’accueil</p></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÉPISODES ============ -->
+<style>
+.eplist{display:grid;gap:12px;margin-top:18px}
+.epi{display:grid;gap:10px}
+.epi .meta{font-size:13px;color:var(--clay);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.soon{border-style:dashed;background:transparent}
+</style>
+<section class="view" id="v-episodes">
+  <h2>Écouter</h2>
+  <p class="muted" style="margin-top:6px">Saison 2 en cours. Un épisode, une question du quotidien.</p>
+  <div class="eplist">
+    <article class="card epi">
+      <p class="meta">Saison 2 · Épisode 1</p>
+      <h3>Organiser son repos sous toutes ses formes</h3>
+      <p class="muted">Repos du corps, de la tête, du cœur : comment faire de la place pour souffler, vraiment.</p>
+      <div class="links" id="listenLinks"></div>
+    </article>
+    <article class="card epi soon">
+      <p class="meta">Saison 2 · Épisode 2</p>
+      <h3>Bientôt</h3>
+      <p class="muted">Le prochain épisode arrive. Active les notifications sur ta plateforme d’écoute.</p>
+    </article>
+    <article class="card epi">
+      <p class="meta">Saison 1</p>
+      <h3>Tous les épisodes de la saison 1</h3>
+      <p class="muted">À réécouter sur ta plateforme préférée.</p>
+      <div class="links" id="s1Links"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ LETTRES ============ -->
+<style>
+textarea{width:100%;min-height:180px;resize:vertical;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:16px;line-height:1.6}
+input[type=text]{width:100%;min-height:48px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:6px}
+.letter{font-family:var(--serif);font-size:17px;line-height:1.55}
+.letter footer{font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:10px}
+.ok{display:none;background:var(--card2);border-radius:16px;padding:14px}
+.ok.show{display:block}
+.count{font-size:13px;color:var(--mute);text-align:right;margin-top:4px}
+</style>
+<section class="view" id="v-lettres">
+  <h2>Lettres anonymes</h2>
+  <p class="muted" style="margin-top:6px">Ce que tu ne dis à personne, tu peux l’écrire ici. Pas de nom, pas de jugement.</p>
+  <form class="card stack" id="letterForm" style="margin-top:18px">
+    <div>
+      <label for="lt">Ta lettre</label>
+      <textarea id="lt" maxlength="2000" placeholder="Cher moi, ce matin…" required></textarea>
+      <p class="count"><span id="cnt">0</span> / 2000</p>
+    </div>
+    <div>
+      <label for="sig">Signature (facultatif)</label>
+      <input type="text" id="sig" maxlength="40" placeholder="Une lectrice de Kin, quelqu’un qui va mieux…">
+    </div>
+    <button class="btn" type="submit">Déposer ma lettre</button>
+    <p class="demo">Version de démonstration : la lettre reste sur ton téléphone. L’envoi en ligne arrive avec la version finale du site.</p>
+  </form>
+  <div class="ok" id="letterOk" role="status" style="margin-top:12px">Merci. Ta lettre est déposée. Écrire, c’est déjà prendre soin de soi.</div>
+
+  <h3 style="margin-top:28px">Lettres reçues</h3>
+  <p class="small muted" style="margin-top:4px">Exemples de lettres, écrits pour la démonstration.</p>
+  <div class="stack" id="letters" style="margin-top:12px"></div>
+  <p class="small muted" style="margin-top:18px">« Moi, psy ? » est un espace d’écoute, pas un lieu de soin.</p>
+</section>
+
+<!-- ============ HUMEUR ============ -->
+<style>
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.mood{border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:12px 2px 10px;display:grid;justify-items:center;gap:6px;font-size:12.5px;min-height:84px}
+.mood svg{width:30px;height:30px}
+.mood[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#fff8ef}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center;font-size:12px;color:var(--mute)}
+.week .dot{height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;margin-bottom:4px;color:var(--ink)}
+.week .dot svg{width:20px;height:20px}
+.week .today{color:var(--clay);font-weight:700}
+</style>
+<section class="view" id="v-humeur">
+  <h2>Ma météo intérieure</h2>
+  <p class="muted" style="margin-top:6px">Aujourd’hui, le temps dans ma tête, c’est plutôt…</p>
+  <div class="card" style="margin-top:18px">
+    <div class="moods" id="moods"></div>
+    <p id="moodMsg" class="small muted" style="margin-top:14px;min-height:1.5em" role="status"></p>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h3>Ma semaine</h3>
+    <div class="week" id="week"></div>
+  </div>
+  <div class="card soon" style="margin-top:12px;border:1px dashed var(--line);background:transparent">
+    <p class="kicker">Bientôt</p>
+    <h3 style="margin-top:6px">Le baromètre collectif</h3>
+    <p class="muted" style="margin-top:6px">Toutes les météos réunies, de façon anonyme, pour voir comment va la communauté.</p>
+  </div>
+  <p class="demo" style="margin-top:12px">Ta météo reste sur ton téléphone. Rien n’est envoyé.</p>
+</section>
+
+<!-- ============ IDÉES REÇUES ============ -->
+<style>
+.myth{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:10px}
+.myth q{font-family:var(--serif);font-size:20px;line-height:1.3;quotes:"« " " »"}
+.myth .ans{display:none;color:var(--ink)}
+.myth[aria-expanded=true]{background:var(--card2)}
+.myth[aria-expanded=true] .ans{display:block}
+.myth .hint{font-size:13px;color:var(--clay);font-weight:700}
+</style>
+<section class="view" id="v-idees">
+  <h2>Idées reçues</h2>
+  <p class="muted" style="margin-top:6px">On les entend partout. Touche une carte pour la démonter.</p>
+  <div class="stack" id="myths" style="margin-top:18px"></div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<section class="view" id="v-apropos">
+  <h2>À propos</h2>
+  <div class="card stack" style="margin-top:18px">
+    <p>« Moi, psy ? » est un podcast qui explore la psychologie du quotidien, les émotions et les petites (grandes) victoires.</p>
+    <p>Présenté par <strong>Ange Makadi</strong>.</p>
+    <p class="muted">Ici, on parle santé mentale sans tabou, en français, avec chaleur. « Moi, psy ? » est un espace d’écoute, pas un lieu de soin.</p>
+  </div>
+  <div class="card stack" style="margin-top:12px">
+    <h3>Écrire à Ange</h3>
+    <p class="muted small">marieange.makadi@gmail.com</p>
+    <div class="links">
+      <a class="btn" href="mailto:marieange.makadi@gmail.com">Envoyer un e-mail</a>
+      <a class="btn ghost" href="https://www.instagram.com/angemakadi/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <div class="card soon" style="margin-top:12px;border:1px dashed var(--line);background:transparent">
+    <p class="kicker">Bientôt</p>
+    <p style="margin-top:6px">Mes lectures, un coin culture et un jeu de mots croisés.</p>
+  </div>
+  <p class="small muted" style="margin-top:18px">Aucune donnée personnelle n’est collectée sur ce site de démonstration.</p>
+</section>
+
+</div>
+
+<!-- ============ NAVIGATION ============ -->
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(22,41,31,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(var(--bot) + 6px)}
+.tabs nav{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:52px;text-decoration:none;font-size:12px;color:var(--mute)}
+.tabs svg{width:24px;height:24px}
+.tabs a[aria-current=page]{color:var(--clay);font-weight:700}
+.sheet{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.5);display:none;align-items:flex-end}
+.sheet.show{display:flex}
+.sheet .in{background:var(--card);width:100%;max-width:560px;margin:0 auto;border-radius:24px 24px 0 0;padding:22px 20px calc(var(--bot) + 22px)}
+</style>
+<div class="tabs"><nav aria-label="Navigation principale">
+  <a href="#accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="#episodes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>Écouter</a>
+  <a href="#lettres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Lettres</a>
+  <a href="#humeur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"/></svg>Météo</a>
+  <a href="#idees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Idées</a>
+</nav></div>
+
+<div class="sheet" id="iosSheet" role="dialog" aria-modal="true" aria-labelledby="iosT">
+  <div class="in stack">
+    <h3 id="iosT">Installer sur iPhone</h3>
+    <p>1. Touche le bouton <strong>Partager</strong> en bas de Safari.</p>
+    <p>2. Choisis <strong>Sur l’écran d’accueil</strong>.</p>
+    <p>3. Touche <strong>Ajouter</strong>. « Moi, psy ? » s’ouvre ensuite comme une app.</p>
+    <button class="btn" id="iosClose">J’ai compris</button>
+  </div>
+</div>
+
+<script>
+{
+// ---- À remplir : liens d’écoute (laisser vide pour masquer le bouton) ----
+const LIENS = { ausha: '', spotify: '', apple: '', youtube: '' };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+// Salutation qui tourne
+const hellos = ['Mbote,', 'Jambo,', 'Bonjour,'];
+let hi = 0;
+setInterval(() => { hi = (hi + 1) % hellos.length; $('#greet').textContent = hellos[hi]; }, 3200);
+
+// Liens d’écoute
+const names = { ausha: 'Ausha', spotify: 'Spotify', apple: 'Apple Podcasts', youtube: 'YouTube' };
+const linkHtml = Object.keys(LIENS).filter(k => LIENS[k]).map((k, i) =>
+  `<a class="btn${i ? ' ghost' : ''}" href="${esc(LIENS[k])}" target="_blank" rel="noopener">${i ? '' : '▶ '}${names[k]}</a>`).join('');
+const fallback = '<span class="btn" aria-disabled="true">Lien d’écoute à venir</span>';
+$('#listenLinks').innerHTML = linkHtml || fallback;
+$('#s1Links').innerHTML = linkHtml || fallback;
+
+// Lettres
+const samples = [
+  { t: 'Cette année, j’ai appris à dire non sans m’excuser trois fois. C’est petit, mais pour moi c’est une victoire.', s: 'Quelqu’un qui respire mieux' },
+  { t: 'Je souris au travail et je pleure dans le taxi. J’écris ici parce que je n’ai encore trouvé les mots pour personne.', s: '' },
+  { t: 'Ma mère dit que la fatigue, c’est dans la tête. Peut-être. Mais la tête, elle aussi, a besoin de dormir.', s: 'Une fille de Lemba' }
+];
+const renderLetters = () => {
+  const mine = store.get('mp-lettres', []);
+  const all = mine.map(l => ({ ...l, mine: true })).concat(samples);
+  $('#letters').innerHTML = all.map(l => `<article class="card letter"><p>${esc(l.t)}</p><footer>${l.s ? '— ' + esc(l.s) : '— Anonyme'}${l.mine ? ' · ta lettre' : ''}</footer></article>`).join('');
+};
+renderLetters();
+$('#lt').addEventListener('input', e => { $('#cnt').textContent = e.target.value.length; });
+$('#letterForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = $('#lt').value.trim();
+  if (!t) return;
+  const mine = store.get('mp-lettres', []);
+  mine.unshift({ t, s: $('#sig').value.trim(), d: Date.now() });
+  store.set('mp-lettres', mine);
+  $('#lt').value = ''; $('#sig').value = ''; $('#cnt').textContent = '0';
+  $('#letterOk').classList.add('show');
+  renderLetters();
+});
+
+// Météo intérieure
+const ico = {
+  orage: '<path d="M7 15a4 4 0 0 1-.5-8A6 6 0 0 1 18 6a4.5 4.5 0 0 1 0 9"/><path d="m12 13-2 4h4l-2 4"/>',
+  pluie: '<path d="M7 14a4 4 0 0 1-.5-8A6 6 0 0 1 18 5a4.5 4.5 0 0 1 0 9z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/>',
+  nuage: '<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"/>',
+  eclaircie: '<circle cx="9" cy="8" r="3"/><path d="M9 2v1.5M3 8h1.5M4.8 3.8l1 1M13.2 3.8l-1 1"/><path d="M9 19a3.5 3.5 0 0 1-.4-7A5 5 0 0 1 18 12a3.5 3.5 0 0 1 0 7z"/>',
+  soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'
+};
+const moods = [
+  { k: 'orage', n: 'Orage', m: 'Journée lourde. Tu n’as pas à aller bien tout le temps. Sois doux·ce avec toi.' },
+  { k: 'pluie', n: 'Pluie', m: 'Il pleut dedans. Un verre d’eau, une pause, une personne à qui parler ?' },
+  { k: 'nuage', n: 'Nuageux', m: 'Ni bien ni mal. C’est une météo valable aussi.' },
+  { k: 'eclaircie', n: 'Éclaircie', m: 'Une éclaircie, ça se savoure. Qu’est-ce qui l’a fait venir ?' },
+  { k: 'soleil', n: 'Soleil', m: 'Belle journée ! Note ce qui t’a fait du bien, pour les jours de pluie.' }
+];
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ico[k]}</svg>`;
+const dayKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+const renderMoods = () => {
+  const log = store.get('mp-meteo', {});
+  const today = log[dayKey(new Date())];
+  $('#moods').innerHTML = moods.map(m => `<button class="mood" data-k="${m.k}" aria-pressed="${today === m.k}">${svg(m.k)}${m.n}</button>`).join('');
+  const cur = moods.find(m => m.k === today);
+  $('#moodMsg').textContent = cur ? cur.m : 'Choisis la météo qui te ressemble aujourd’hui.';
+  const jours = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+  let html = '';
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const k = log[dayKey(d)];
+    html += `<div class="${i ? '' : 'today'}"><div class="dot">${k ? svg(k) : '·'}</div>${i ? jours[d.getDay()] : 'Auj.'}</div>`;
+  }
+  $('#week').innerHTML = html;
+};
+renderMoods();
+$('#moods').addEventListener('click', e => {
+  const b = e.target.closest('.mood'); if (!b) return;
+  const log = store.get('mp-meteo', {});
+  log[dayKey(new Date())] = b.dataset.k;
+  store.set('mp-meteo', log);
+  renderMoods();
+});
+
+// Idées reçues
+const myths = [
+  { q: 'Aller voir un psy, c’est pour les fous.', a: 'On consulte pour un deuil, du stress, une rupture, ou simplement pour mieux se comprendre. Prendre soin de sa tête, c’est comme prendre soin de son corps.' },
+  { q: 'Parler de ses problèmes, c’est être faible.', a: 'Mettre des mots sur ce qu’on vit demande du courage. C’est souvent le premier pas pour aller mieux.' },
+  { q: 'La santé mentale, ce n’est pas pour nous.', a: 'Le stress, la fatigue et la tristesse n’ont pas de frontières. Chaque culture a ses mots pour en parler ; l’important, c’est de pouvoir le faire.' },
+  { q: 'Il suffit d’avoir du mental.', a: 'La volonté aide, mais elle ne remplace ni le repos, ni le soutien des proches, ni parfois l’aide d’un ou d’une professionnelle.' },
+  { q: 'Se reposer, c’est de la paresse.', a: 'Le repos fait partie du travail. Sans pause, le corps et la tête finissent par l’imposer. On en parle dans l’épisode 1 de la saison 2.' }
+];
+$('#myths').innerHTML = myths.map((m, i) => `<button class="myth" aria-expanded="false" aria-controls="m${i}"><q>${esc(m.q)}</q><span class="hint">Idée reçue · toucher pour lire</span><p class="ans" id="m${i}">${esc(m.a)}</p></button>`).join('');
+$('#myths').addEventListener('click', e => {
+  const b = e.target.closest('.myth'); if (!b) return;
+  const open = b.getAttribute('aria-expanded') === 'true';
+  b.setAttribute('aria-expanded', String(!open));
+  b.querySelector('.hint').textContent = open ? 'Idée reçue · toucher pour lire' : 'Ce qu’on en dit';
+});
+
+// Navigation par onglets (#hash)
+const views = ['accueil', 'episodes', 'lettres', 'humeur', 'idees', 'apropos'];
+const route = () => {
+  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'accueil';
+  views.forEach(id => $('#v-' + id).classList.toggle('on', id === v));
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.hash !== '#' + v) a.removeAttribute('aria-current'); else a.setAttribute('aria-current', 'page'); });
+  window.scrollTo(0, 0);
+};
+addEventListener('hashchange', route);
+route();
+$('#infoBtn').addEventListener('click', () => { location.hash = 'apropos'; });
+
+// Installation sur l’écran d’accueil
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBtn').classList.add('show'); });
+if (!standalone && ios) $('#installBtn').classList.add('show');
+$('#installBtn').addEventListener('click', async () => {
+  if (deferred) { deferred.prompt(); try { await deferred.userChoice; } catch(e){} deferred = null; $('#installBtn').classList.remove('show'); }
+  else $('#iosSheet').classList.add('show');
+});
+$('#iosClose').addEventListener('click', () => $('#iosSheet').classList.remove('show'));
+$('#iosSheet').addEventListener('click', e => { if (e.target.id === 'iosSheet') $('#iosSheet').classList.remove('show'); });
+
+// Mode hors ligne
+try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {}); } catch(e){}
+}
+</script>
+</body>
+</html>
