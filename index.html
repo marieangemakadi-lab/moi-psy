@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Moi, psy ?</title>
-<meta name="claude:search" content="Web app mobile du podcast Moi, psy ?, installable sur l’écran d’accueil. On y écoute les épisodes, écrit une lettre anonyme, note son humeur dans un baromètre et démonte des idées reçues sur la santé mentale. Fond vert forêt, accents terracotta et crème, titres en serif, motifs inspirés du pagne.">
+<meta name="claude:search" content="Web app mobile du podcast Moi, psy ?, installable sur l’écran d’accueil. On y écoute les épisodes, écrit une lettre anonyme, partage ses lectures et musiques, découvre les journées mondiales, des chiffres clés et des lois sur la santé mentale, s’inscrit à la newsletter, note son humeur dans un baromètre et démonte des idées reçues sur la santé mentale. Fond vert forêt, accents terracotta et crème, titres en serif, motifs inspirés du pagne.">
 <meta name="description" content="Moi, psy ? — le podcast qui explore la psychologie du quotidien, les émotions et les petites (grandes) victoires. Épisodes, lettres anonymes, baromètre d’humeur.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#16291f">
+<meta name="theme-color" content="#2f4a3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -25,7 +25,7 @@
 @font-face{font-family:Fraunces;src:url(fraunces-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:Karla;src:url(karla-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Karla;src:url(karla-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{color-scheme:dark;--bg:#16291f;--card:#1f382b;--card2:#26432f;--line:rgba(244,234,217,.13);--ink:#f4ead9;--mute:#c4b9a6;--terra:#c4673f;--clay:#e0a77f;--serif:Fraunces,Georgia,serif;--sans:Karla,system-ui,sans-serif;--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom)}
+:root{color-scheme:dark;--bg:#2f4a3a;--card:#375443;--card2:#3e5c4a;--line:rgba(244,237,225,.16);--ink:#f4ede1;--mute:#c9cbbd;--terra:#b5583a;--clay:#d9b99b;--serif:Fraunces,Georgia,serif;--sans:Karla,system-ui,sans-serif;--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
@@ -39,7 +39,7 @@ button{cursor:pointer}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
 .muted{color:var(--mute)}.small{font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--terra);color:#fff8ef;font-weight:700;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--terra);color:#f4ede1;font-weight:700;text-decoration:none}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 .stack{display:grid;gap:14px}
@@ -55,7 +55,7 @@ button{cursor:pointer}
 <div class="app">
 
 <header class="head">
-  <a class="logo" href="#accueil">Moi, psy <b>?</b></a>
+  <a class="logo" href="#accueil">Moi, psy ?</a>
   <button class="iconbtn" id="infoBtn" aria-label="À propos">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
   </button>
@@ -63,14 +63,15 @@ button{cursor:pointer}
 
 <!-- ============ ACCUEIL ============ -->
 <style>
-.hero{position:relative;border-radius:28px;overflow:hidden;background:#1b3226;aspect-ratio:1/1.02;margin-top:6px}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .txt{position:absolute;left:22px;right:22px;bottom:22px}
+.hero{position:relative;border-radius:24px;overflow:hidden;background:#2f4a3b;border:1px solid var(--line);margin-top:6px;padding:18px 22px 24px;text-align:center}
+.hero .illu{display:block;width:min(64%,250px);height:auto;margin:0 auto 6px}
+.hero .txt{position:static}
+.hero .lead{margin:0 auto}
 .greet{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--clay);min-height:1.3em}
 .hero h1{font-size:clamp(40px,12vw,52px);margin:2px 0 8px}
-.tag{font-size:16px;max-width:30ch;color:var(--ink)}
+.lead{font-size:16px;max-width:30ch;color:var(--ink)}
 .ep{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
-.ep .art{width:64px;height:64px;border-radius:16px;background:var(--terra);display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:#fff8ef}
+.ep .art{width:64px;height:64px;border-radius:16px;background:var(--terra);display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:#f4ede1}
 .kicker{font-size:13px;color:var(--clay);font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tile{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;min-height:120px;position:relative}
@@ -84,37 +85,16 @@ button{cursor:pointer}
 </style>
 <section class="view" id="v-accueil">
   <div class="hero">
-    <svg viewBox="0 0 400 408" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <radialGradient id="sun" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#d9804f"/><stop offset="1" stop-color="#b2552f"/></radialGradient>
-        <pattern id="wax" width="40" height="40" patternUnits="userSpaceOnUse">
-          <circle cx="20" cy="20" r="11" fill="none" stroke="#e0a77f" stroke-opacity=".22" stroke-width="3"/>
-          <circle cx="20" cy="20" r="3.5" fill="#e0a77f" fill-opacity=".28"/>
-          <path d="M0 0h8v8H0zM32 32h8v8h-8z" fill="#c4673f" fill-opacity=".22"/>
-        </pattern>
-        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#1b3226" stop-opacity="0"/><stop offset=".82" stop-color="#1b3226" stop-opacity=".96"/></linearGradient>
-      </defs>
-      <rect width="400" height="408" fill="url(#wax)"/>
-      <g fill="none" stroke-linecap="round" transform="translate(260 120)">
-        <path d="M-130 0a130 130 0 0 1 260 0" stroke="#f4ead9" stroke-opacity=".16" stroke-width="12"/>
-        <path d="M-100 0a100 100 0 0 1 200 0" stroke="#e0a77f" stroke-opacity=".42" stroke-width="10"/>
-      </g>
-      <circle cx="260" cy="120" r="72" fill="url(#sun)"/>
-      <path d="M212 96a48 48 0 0 1 56-32" fill="none" stroke="#f0b48a" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
-      <g transform="translate(70 52) scale(.85)">
-        <path d="M0 0h86a18 18 0 0 1 18 18v44a18 18 0 0 1-18 18H70l4 20-22-20H0a18 18 0 0 1-18-18V18A18 18 0 0 1 0 0z" fill="#f4ead9"/>
-        <text x="43" y="58" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="52" fill="#c4673f">?</text>
-      </g>
-      <rect width="400" height="408" fill="url(#fade)"/>
-    </svg>
+    <img class="illu" src="logo-illu.png" alt="Illustration « Moi, psy ? » : une femme avec un casque et un micro devant un soleil terracotta" width="420" height="440">
     <div class="txt">
       <p class="greet" id="greet">Mbote,</p>
       <h1>Moi, psy ?</h1>
-      <p class="tag">Un podcast qui explore la psychologie du quotidien, les émotions et les petites (grandes) victoires.</p>
+      <p class="lead">Un podcast qui explore la psychologie du quotidien, les émotions et <em style="font-family:var(--serif);color:var(--clay)">les petites (grandes) victoires.</em></p>
     </div>
   </div>
 
   <div class="stack" style="margin-top:16px">
+    <a class="card today" id="todayCard" href="#infos" style="text-decoration:none"></a>
     <a class="card ep" href="#episodes" style="text-decoration:none">
       <div class="art">S2</div>
       <div>
@@ -136,11 +116,17 @@ button{cursor:pointer}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
         <div><h3>Idées reçues</h3><p>On démonte les clichés sur la santé mentale</p></div>
       </a>
+      <a class="tile wide" href="#lectures">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg>
+        <div><h3>Lectures et musiques</h3><p>Ce qu’on lit, ce qu’on écoute, ce qui fait du bien</p></div>
+      </a>
       <button class="tile wide install" id="installBtn" style="width:100%;text-align:left;color:inherit">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v8M8.5 11.5 12 15l3.5-3.5"/></svg>
         <div><h3>Installer l’app</h3><p id="installHint">Ajoute « Moi, psy ? » à ton écran d’accueil</p></div>
       </button>
     </div>
+    <div class="nl-slot"></div>
+    <div class="social-slot"></div>
   </div>
 </section>
 
@@ -165,7 +151,7 @@ button{cursor:pointer}
     <article class="card epi soon">
       <p class="meta">Saison 2 · Épisode 2</p>
       <h3>Bientôt</h3>
-      <p class="muted">Le prochain épisode arrive. Active les notifications sur ta plateforme d’écoute.</p>
+      <p class="muted">Le prochain épisode arrive. Inscris-toi à la newsletter pour être prévenu·e.</p>
     </article>
     <article class="card epi">
       <p class="meta">Saison 1</p>
@@ -211,12 +197,90 @@ label{font-size:14px;color:var(--mute);display:block;margin-bottom:6px}
   <p class="small muted" style="margin-top:18px">« Moi, psy ? » est un espace d’écoute, pas un lieu de soin.</p>
 </section>
 
+<!-- ============ LECTURES ============ -->
+<style>
+.reco{display:grid;gap:12px}
+.reco .row{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.reco .ic{width:40px;height:40px;border-radius:12px;background:var(--terra);display:grid;place-items:center;color:var(--ink)}
+.reco .ic svg{width:20px;height:20px}
+.reco .t{font-family:var(--serif);font-size:18px;line-height:1.25}
+.reco .a{font-size:14px;color:var(--mute)}
+.reco .why{font-family:var(--serif);font-style:italic;color:var(--clay)}
+.share-item{display:grid;gap:8px}
+.share-item footer{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-lectures">
+  <h2>Lectures et musiques</h2>
+  <p class="muted" style="margin-top:6px">Ce qu’on lit, ce qu’on écoute, ce qui nous fait du bien. Ma lecture, et les vôtres.</p>
+
+  <article class="card reco" style="margin-top:18px" id="angeReco"></article>
+
+  <form class="card stack" id="readForm" style="margin-top:12px">
+    <div><p class="kicker">À toi</p><h3 style="margin-top:4px">Partage ta lecture</h3></div>
+    <div class="two">
+      <div><label for="rTitre">Livre</label><input type="text" id="rTitre" maxlength="80" required placeholder="Titre du livre"></div>
+      <div><label for="rAuteur">Auteur ou autrice</label><input type="text" id="rAuteur" maxlength="60" placeholder="Nom"></div>
+    </div>
+    <div><label for="rWhy">Ce qu’il t’a apporté (facultatif)</label><textarea id="rWhy" maxlength="400" style="min-height:96px" placeholder="Il m’a appris à…"></textarea></div>
+    <div><label for="rMusique">Ta musique favorite du moment</label><input type="text" id="rMusique" maxlength="80" placeholder="Titre – artiste"></div>
+    <div><label for="rNom">Prénom ou pseudo (facultatif)</label><input type="text" id="rNom" maxlength="40" placeholder="Comment signer ?"></div>
+    <button class="btn" type="submit">Partager avec Ange</button>
+    <p class="small muted">Ton application e-mail s’ouvre avec ta lecture déjà écrite : il te suffit d’envoyer. Ange choisit ensuite les lectures à partager ici.</p>
+  </form>
+  <div class="ok" id="readOk" role="status" style="margin-top:12px">Merci ! Envoie l’e-mail qui vient de s’ouvrir pour que ta lecture arrive jusqu’à Ange.</div>
+
+  <h3 style="margin-top:28px">Vos lectures</h3>
+  <div class="stack" id="reads" style="margin-top:12px"></div>
+</section>
+
+<!-- ============ INFOS ============ -->
+<style>
+.today{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;border-color:var(--clay)}
+.today .d{width:52px;height:56px;border-radius:14px;background:var(--terra);display:grid;place-items:center;text-align:center;line-height:1;font-family:var(--serif)}
+.today .d b{font-size:22px;font-weight:600;display:block}.today .d span{font-size:11px;font-family:var(--sans);font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.stat{display:grid;gap:4px}
+.stat .v{font-family:var(--serif);font-size:32px;line-height:1.05;color:var(--clay)}
+.src{font-size:13px;color:var(--mute)}.src a{color:var(--mute)}
+.law{display:grid;gap:6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--card2);color:var(--clay);margin-right:6px}
+.cal{display:grid;gap:0}
+.cal .r{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.cal .r:first-child{border-top:0}
+.cal .r b{font-family:var(--serif);font-weight:600;color:var(--clay);white-space:nowrap}
+.cal .r.now b,.cal .r.now p{color:var(--ink)}
+h3.sec{margin-top:28px}
+</style>
+<section class="view" id="v-infos">
+  <h2>Infos et repères</h2>
+  <p class="muted" style="margin-top:6px">Journées mondiales, chiffres clés, lois et politiques, bons plans.</p>
+  <div id="infoToday" style="margin-top:18px"></div>
+
+  <h3 class="sec">Chiffres clés</h3>
+  <div class="chips" id="paysChips" role="group" aria-label="Filtrer par pays"></div>
+  <div class="stack" id="stats" style="margin-top:12px"></div>
+
+  <h3 class="sec">Lois, politiques et plans</h3>
+  <div class="stack" id="laws" style="margin-top:12px"></div>
+
+  <h3 class="sec">Bons plans</h3>
+  <div class="stack" id="plans" style="margin-top:12px"></div>
+
+  <h3 class="sec">Calendrier des journées</h3>
+  <div class="card cal" id="cal" style="margin-top:12px"></div>
+  <p class="small muted" style="margin-top:18px">Chaque chiffre renvoie à sa source. « Moi, psy ? » est un espace d’écoute, pas un lieu de soin.</p>
+</section>
+
 <!-- ============ HUMEUR ============ -->
 <style>
 .moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
 .mood{border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:12px 2px 10px;display:grid;justify-items:center;gap:6px;font-size:12.5px;min-height:84px}
 .mood svg{width:30px;height:30px}
-.mood[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#fff8ef}
+.mood[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#f4ede1}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center;font-size:12px;color:var(--mute)}
 .week .dot{height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;margin-bottom:4px;color:var(--ink)}
 .week .dot svg{width:20px;height:20px}
@@ -269,12 +333,13 @@ label{font-size:14px;color:var(--mute);display:block;margin-bottom:6px}
     <p class="muted small">marieange.makadi@gmail.com</p>
     <div class="links">
       <a class="btn" href="mailto:marieange.makadi@gmail.com">Envoyer un e-mail</a>
-      <a class="btn ghost" href="https://www.instagram.com/angemakadi/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
+  <div class="nl-slot" style="margin-top:12px"></div>
+  <div class="social-slot" style="margin-top:12px"></div>
   <div class="card soon" style="margin-top:12px;border:1px dashed var(--line);background:transparent">
     <p class="kicker">Bientôt</p>
-    <p style="margin-top:6px">Mes lectures, un coin culture et un jeu de mots croisés.</p>
+    <p style="margin-top:6px">Un coin culture et un jeu de mots croisés.</p>
   </div>
   <p class="small muted" style="margin-top:18px">Aucune donnée personnelle n’est collectée sur ce site de démonstration.</p>
 </section>
@@ -283,7 +348,7 @@ label{font-size:14px;color:var(--mute);display:block;margin-bottom:6px}
 
 <!-- ============ NAVIGATION ============ -->
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(22,41,31,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(var(--bot) + 6px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(47,74,58,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(var(--bot) + 6px)}
 .tabs nav{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .tabs a{display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:52px;text-decoration:none;font-size:12px;color:var(--mute)}
 .tabs svg{width:24px;height:24px}
@@ -296,8 +361,9 @@ label{font-size:14px;color:var(--mute);display:block;margin-bottom:6px}
   <a href="#accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
   <a href="#episodes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>Écouter</a>
   <a href="#lettres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Lettres</a>
-  <a href="#humeur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"/></svg>Météo</a>
-  <a href="#idees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Idées</a>
+  
+  <a href="#lectures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg>Lectures</a>
+  <a href="#infos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Infos</a>
 </nav></div>
 
 <div class="sheet" id="iosSheet" role="dialog" aria-modal="true" aria-labelledby="iosT">
@@ -310,10 +376,22 @@ label{font-size:14px;color:var(--mute);display:block;margin-bottom:6px}
   </div>
 </div>
 
+<script src="contenu.js"></script>
 <script>
 {
-// ---- À remplir : liens d’écoute (laisser vide pour masquer le bouton) ----
-const LIENS = { ausha: '', spotify: '', apple: '', youtube: '' };
+const C = window.CONTENU || {};
+// ================= À MODIFIER FACILEMENT =================
+const EMAIL = 'marieange.makadi@gmail.com';
+const ECOUTE = 'https://smartlink.ausha.co/moi-psy';
+const RESEAUX = [
+  { n: 'Instagram', u: 'https://www.instagram.com/moipsy_podcast/' },
+  { n: 'Facebook', u: 'https://www.facebook.com/share/1FbzpY2Qfn/' },
+  { n: 'X', u: 'https://x.com/moipsypodcast' },
+  { n: 'YouTube', u: '' } // coller ici le lien de la chaîne YouTube
+];
+// Adresse d’un formulaire newsletter (Brevo, Mailchimp…). Vide = inscription par e-mail.
+const NEWSLETTER_URL = '';
+// ==========================================================
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -327,13 +405,73 @@ const hellos = ['Mbote,', 'Jambo,', 'Bonjour,'];
 let hi = 0;
 setInterval(() => { hi = (hi + 1) % hellos.length; $('#greet').textContent = hellos[hi]; }, 3200);
 
-// Liens d’écoute
-const names = { ausha: 'Ausha', spotify: 'Spotify', apple: 'Apple Podcasts', youtube: 'YouTube' };
-const linkHtml = Object.keys(LIENS).filter(k => LIENS[k]).map((k, i) =>
-  `<a class="btn${i ? ' ghost' : ''}" href="${esc(LIENS[k])}" target="_blank" rel="noopener">${i ? '' : '▶ '}${names[k]}</a>`).join('');
-const fallback = '<span class="btn" aria-disabled="true">Lien d’écoute à venir</span>';
-$('#listenLinks').innerHTML = linkHtml || fallback;
-$('#s1Links').innerHTML = linkHtml || fallback;
+// Liens d’écoute (Ausha renvoie vers Spotify, Apple Podcasts, Deezer…)
+const linkHtml = `<a class="btn" href="${esc(ECOUTE)}" target="_blank" rel="noopener">▶ Écouter sur ta plateforme</a>`;
+$('#listenLinks').innerHTML = linkHtml;
+$('#s1Links').innerHTML = linkHtml;
+
+const mail = (sujet, corps) => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`; };
+
+// Réseaux sociaux
+const socialHtml = `<div class="card stack"><h3>Suivre « Moi, psy ? »</h3><div class="links">${RESEAUX.filter(r => r.u).map(r => `<a class="btn ghost" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a>`).join('')}<a class="btn ghost" href="${esc(ECOUTE)}" target="_blank" rel="noopener">Podcast</a></div></div>`;
+document.querySelectorAll('.social-slot').forEach(el => { el.innerHTML = socialHtml; });
+
+// Newsletter
+const nlHtml = `<form class="card stack nl-form">
+  <div><p class="kicker">Newsletter</p><h3 style="margin-top:4px">La lettre de « Moi, psy ? »</h3>
+  <p class="muted" style="margin-top:6px">Les nouveaux épisodes, les lectures de la communauté et les rendez-vous, directement dans ta boîte mail.</p></div>
+  <div><label>Ton e-mail</label><input type="email" name="email" required autocomplete="email" placeholder="prenom@exemple.com" style="width:100%;min-height:48px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px"></div>
+  <div><label>Prénom (facultatif)</label><input type="text" name="prenom" maxlength="40" autocomplete="given-name"></div>
+  <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px"><input type="checkbox" name="ok" required style="width:20px;height:20px;margin-top:2px;accent-color:var(--terra)"> J’accepte de recevoir la newsletter de « Moi, psy ? ». Désinscription possible à tout moment.</label>
+  <button class="btn" type="submit">Je m’inscris</button>
+  <p class="small muted nl-ok" role="status"></p>
+</form>`;
+document.querySelectorAll('.nl-slot').forEach(el => { el.innerHTML = nlHtml; });
+document.querySelectorAll('.nl-form').forEach(f => f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = f.email.value.trim(), prenom = f.prenom.value.trim();
+  const ok = f.querySelector('.nl-ok');
+  if (NEWSLETTER_URL) {
+    try { await fetch(NEWSLETTER_URL, { method: 'POST', mode: 'no-cors', body: new FormData(f) }); ok.textContent = 'Merci, ton inscription est bien enregistrée !'; f.reset(); }
+    catch (err) { ok.textContent = 'Oups, l’inscription n’a pas marché. Réessaie dans un instant.'; }
+  } else {
+    mail('Inscription à la newsletter « Moi, psy ? »', `Bonjour Ange,\n\nJe souhaite recevoir la newsletter de « Moi, psy ? ».\n\nE-mail : ${email}\nPrénom : ${prenom || '—'}\n\nJ’accepte de recevoir la newsletter et je sais que je peux me désinscrire à tout moment.`);
+    ok.textContent = 'Ton application e-mail s’ouvre : envoie le message pour confirmer ton inscription.';
+  }
+}));
+
+// Lectures
+const icoBook = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>';
+const icoMusic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
+const SEM = C.semaine || {}, L = SEM.lecture || {}, M = SEM.musique || {};
+$('#angeReco').innerHTML = `<p class="kicker">La reco de la semaine</p>
+  ${SEM.occasion ? `<p class="why">${esc(SEM.occasion)}</p>` : ''}
+  <div class="row"><div class="ic">${icoMusic}</div><div>${M.titre
+    ? `<p class="t">${esc(M.titre)}</p><p class="a">${esc(M.artiste || '')}</p>${M.lien ? `<a class="small" style="color:var(--clay)" href="${esc(M.lien)}" target="_blank" rel="noopener">Écouter ↗</a>` : ''}`
+    : '<p class="t">La musique d’Ange</p><p class="a">Bientôt ici.</p>'}</div></div>
+  <div class="row"><div class="ic">${icoBook}</div><div>${L.titre
+    ? `<p class="t">${esc(L.titre)}</p><p class="a">${esc(L.auteur || '')}</p>${L.mot ? `<p class="why" style="margin-top:6px">${esc(L.mot)}</p>` : ''}`
+    : '<p class="t">La lecture d’Ange</p><p class="a">Le livre qui m’accompagne en ce moment. Bientôt ici.</p>'}</div></div>`;
+const renderReads = () => {
+  const mine = store.get('mp-lectures', []);
+  $('#reads').innerHTML = mine.length ? mine.map(r => `<article class="card share-item">
+    <p class="t" style="font-family:var(--serif);font-size:18px">${esc(r.titre)}${r.auteur ? ` <span class="muted" style="font-family:var(--sans);font-size:14px">· ${esc(r.auteur)}</span>` : ''}</p>
+    ${r.why ? `<p style="font-family:var(--serif);font-style:italic;color:var(--clay)">${esc(r.why)}</p>` : ''}
+    ${r.musique ? `<p class="small">♪ ${esc(r.musique)}</p>` : ''}
+    <footer>— ${esc(r.nom || 'Anonyme')} · ta lecture</footer></article>`).join('')
+    : '<p class="muted small">Les lectures partagées par la communauté apparaîtront ici. Partage la tienne !</p>';
+};
+renderReads();
+$('#readForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const r = { titre: $('#rTitre').value.trim(), auteur: $('#rAuteur').value.trim(), why: $('#rWhy').value.trim(), musique: $('#rMusique').value.trim(), nom: $('#rNom').value.trim() };
+  if (!r.titre) return;
+  const mine = store.get('mp-lectures', []); mine.unshift(r); store.set('mp-lectures', mine);
+  renderReads();
+  $('#readOk').classList.add('show');
+  $('#readForm').reset();
+  mail('Ma lecture pour « Moi, psy ? »', `Bonjour Ange,\n\nVoici ma lecture à partager :\n\nLivre : ${r.titre}\nAuteur ou autrice : ${r.auteur || '—'}\nCe qu’il m’a apporté : ${r.why || '—'}\nMa musique favorite : ${r.musique || '—'}\nSignature : ${r.nom || 'Anonyme'}`);
+});
 
 // Lettres
 const samples = [
@@ -417,8 +555,42 @@ $('#myths').addEventListener('click', e => {
   b.querySelector('.hint').textContent = open ? 'Idée reçue · toucher pour lire' : 'Ce qu’on en dit';
 });
 
+// Infos : journées, chiffres, lois, bons plans
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const now = new Date();
+const md = d => String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const J = (C.journees || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+const todayMD = md(now);
+const jToday = J.find(j => j.date === todayMD);
+const jNext = J.find(j => j.date > todayMD) || J[0];
+const lbl = date => { const [m, d] = date.split('-').map(Number); return { d, m: MOIS[m - 1] }; };
+const dayCard = (j, prefix) => { const l = lbl(j.date); return `<div class="d"><div><b>${l.d}</b><span>${l.m}</span></div></div><div><p class="kicker">${prefix}</p><h3 style="margin-top:2px;font-size:18px">${esc(j.nom)}</h3>${j.texte ? `<p class="small muted" style="margin-top:2px">${esc(j.texte)}</p>` : ''}</div>`; };
+const jShow = jToday || jNext;
+if (jShow) {
+  const html = dayCard(jShow, jToday ? 'Aujourd’hui' : 'Prochaine journée');
+  $('#todayCard').innerHTML = html;
+  $('#infoToday').innerHTML = `<div class="card today">${html}</div>`;
+} else { $('#todayCard').remove(); }
+$('#cal').innerHTML = J.map(j => { const l = lbl(j.date); return `<div class="r${j.date === todayMD ? ' now' : ''}"><b>${l.d} ${l.m}</b><div><p>${esc(j.nom)}</p></div></div>`; }).join('');
+
+const CH = C.chiffres || [];
+const pays = ['Tous', ...new Set(CH.map(c => c.pays))];
+let paysSel = 'Tous';
+const renderStats = () => {
+  $('#paysChips').innerHTML = pays.map(p => `<button class="chip" data-p="${esc(p)}" aria-pressed="${p === paysSel}">${esc(p)}</button>`).join('');
+  $('#stats').innerHTML = CH.filter(c => paysSel === 'Tous' || c.pays === paysSel).map(c => `<article class="card stat"><p class="kicker">${esc(c.pays)}</p><p class="v">${esc(c.valeur)}</p><p>${esc(c.texte)}</p>${c.source ? `<p class="src">Source : ${c.lien ? `<a href="${esc(c.lien)}" target="_blank" rel="noopener">${esc(c.source)} ↗</a>` : esc(c.source)}</p>` : ''}</article>`).join('') || '<p class="muted small">Aucun chiffre pour l’instant.</p>';
+};
+renderStats();
+$('#paysChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; paysSel = b.dataset.p; renderStats(); });
+
+$('#laws').innerHTML = (C.textes || []).map(t => `<article class="card law"><p><span class="tag">${esc(t.pays)}</span><span class="tag">${esc(t.type)}${t.annee ? ' · ' + esc(t.annee) : ''}</span></p><h3 style="font-size:18px">${esc(t.titre)}</h3><p class="muted small">${esc(t.texte)}</p>${t.lien ? `<p class="src"><a href="${esc(t.lien)}" target="_blank" rel="noopener">Voir la source ↗</a></p>` : ''}</article>`).join('') || '<p class="muted small">Bientôt ici.</p>';
+
+const BP = (C.bonsplans || []).filter(b => !b.date || b.date >= now.getFullYear() + '-' + todayMD);
+$('#plans').innerHTML = BP.length ? BP.map(b => `<article class="card law"><p class="kicker">${b.date ? esc(new Date(b.date + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })) : ''}${b.lieu ? ' · ' + esc(b.lieu) : ''}</p><h3 style="font-size:18px">${esc(b.titre)}</h3>${b.texte ? `<p class="muted small">${esc(b.texte)}</p>` : ''}${b.lien ? `<a class="btn ghost" style="justify-self:start" href="${esc(b.lien)}" target="_blank" rel="noopener">En savoir plus</a>` : ''}</article>`).join('')
+  : '<div class="card"><p class="muted small">Les sorties, ateliers et rendez-vous recommandés par Ange apparaîtront ici. Inscris-toi à la newsletter pour ne rien rater.</p></div>';
+
 // Navigation par onglets (#hash)
-const views = ['accueil', 'episodes', 'lettres', 'humeur', 'idees', 'apropos'];
+const views = ['accueil', 'episodes', 'lettres', 'lectures', 'infos', 'humeur', 'idees', 'apropos'];
 const route = () => {
   const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'accueil';
   views.forEach(id => $('#v-' + id).classList.toggle('on', id === v));

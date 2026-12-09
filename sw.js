@@ -1,7 +1,7 @@
 // Moi, psy ? — cache hors ligne simple
-const CACHE = 'moipsy-v1';
+const CACHE = 'moipsy-v4';
 const FILES = [
-  '/', '/index.html', '/manifest.webmanifest',
+  '/', '/index.html', '/contenu.js', '/manifest.webmanifest', '/logo-illu.png',
   '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png',
   '/fraunces-latin-400-normal.woff2', '/fraunces-latin-600-normal.woff2',
   '/fraunces-latin-400-italic.woff2', '/karla-latin-400-normal.woff2',
