@@ -3,23 +3,26 @@
 <head>
 <meta charset="utf-8">
 <title>Moi, psy ?</title>
-<meta name="claude:search" content="Web app mobile du podcast Moi, psy ?, installable sur l’écran d’accueil. On y écoute les épisodes, écrit une lettre anonyme, partage ses lectures et musiques, découvre les journées mondiales, des chiffres clés et des lois sur la santé mentale, s’inscrit à la newsletter, note son humeur dans un baromètre et démonte des idées reçues sur la santé mentale. Fond vert forêt, accents terracotta et crème, titres en serif, motifs inspirés du pagne.">
-<meta name="description" content="Moi, psy ? — le podcast qui explore la psychologie du quotidien, les émotions et les petites (grandes) victoires. Épisodes, lettres anonymes, baromètre d’humeur.">
+<meta name="claude:search" content="Web app mobile du podcast Moi, psy ?, installable sur l’écran d’accueil. On y écoute les épisodes, écrit une lettre anonyme (Mukanda), choisit sa Météo ya motema inspirée du quotidien kinois, explore huit rubriques éditoriales, lit Foliécriture et découvre l’histoire d’Ange Makadi. Fond vert forêt, terracotta et crème, titres en serif.">
+<meta name="description" content="Moi, psy ? — le podcast de la psychologie du quotidien, présenté par Ange Makadi. Mukanda, Météo ya motema, Explorer, Foliécriture.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f4a3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Moi, psy ?">
+<meta property="og:title" content="Moi, psy ?">
+<meta property="og:description" content="Le podcast de la psychologie du quotidien, présenté par Ange Makadi.">
+<meta property="og:image" content="icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-/* VOICE: chaleureux, calme, sans jugement — une app d’écoute, pas de soin
-   IDEA: une radio de quartier à Kinshasa le soir — pagne, soleil couchant, bulle de parole
-   PICTURE: soleil terracotta + bulle « ? » + arcs de wax sur vert forêt
-   COLOUR and TYPE: vert forêt (fond), crème (texte), terracotta (accent), argile ; Fraunces + Karla
-   LAYOUT: app mobile plein écran, onglets en bas, une colonne de 560px max */
+/* VOICE: chaleureux, calme, sans jugement — un espace d’écoute, pas de soin
+   IDEA: la charte « Moi, psy ? » : vert forêt, terracotta, crème, sable
+   PICTURE: le logo d’Ange (femme au casque devant le soleil terracotta)
+   COLOUR and TYPE: vert (fond), crème (texte), terracotta (accent), sable ; Fraunces + Karla
+   LAYOUT: app mobile, onglets en bas, une colonne de 560px max */
 @font-face{font-family:Fraunces;src:url(fraunces-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Fraunces;src:url(fraunces-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Fraunces;src:url(fraunces-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -31,23 +34,41 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sa
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:32px}h3{font-size:20px}
 p{margin:0}a{color:inherit}
-button,input,textarea{font:inherit;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:8px}
 .app{max-width:560px;margin:0 auto;min-height:100dvh;padding:calc(var(--top) + 8px) 18px calc(var(--bot) + 96px)}
 .view{display:none;animation:in .35s ease both}.view.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.soon{border:1px dashed var(--line);background:transparent}
 .muted{color:var(--mute)}.small{font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--terra);color:#f4ede1;font-weight:700;text-decoration:none}
+.kicker{font-size:13px;color:var(--clay);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--terra);color:var(--ink);font-weight:700;text-decoration:none}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
 .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 .stack{display:grid;gap:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
 .head{display:flex;justify-content:space-between;align-items:center;min-height:52px}
 .logo{font-family:var(--serif);font-size:20px;font-weight:600;text-decoration:none}
-.logo b{color:var(--clay);font-weight:600}
 .iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center}
 .demo{font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:8px 12px}
+.ok{display:none;background:var(--card2);border-radius:16px;padding:14px}.ok.show{display:block}
+textarea{width:100%;min-height:150px;resize:vertical;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:16px;line-height:1.6}
+input[type=text],input[type=email],input[type=search],select{width:100%;min-height:48px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:6px}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--terra);flex:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--card2);color:var(--clay);margin-right:6px}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:18px;color:var(--mute);font-size:14px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--clay);font-weight:700;text-decoration:none;font-size:14px}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.share a,.share button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -56,8 +77,8 @@ button{cursor:pointer}
 
 <header class="head">
   <a class="logo" href="#accueil">Moi, psy ?</a>
-  <button class="iconbtn" id="infoBtn" aria-label="À propos">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+  <button class="iconbtn" id="menuBtn" aria-label="Ouvrir le menu" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
 </header>
 
@@ -65,64 +86,50 @@ button{cursor:pointer}
 <style>
 .hero{position:relative;border-radius:24px;overflow:hidden;background:#2f4a3b;border:1px solid var(--line);margin-top:6px;padding:18px 22px 24px;text-align:center}
 .hero .illu{display:block;width:min(64%,250px);height:auto;margin:0 auto 6px}
-.hero .txt{position:static}
-.hero .lead{margin:0 auto}
 .greet{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--clay);min-height:1.3em}
 .hero h1{font-size:clamp(40px,12vw,52px);margin:2px 0 8px}
-.lead{font-size:16px;max-width:30ch;color:var(--ink)}
+.lead{font-size:16px;max-width:30ch;margin:0 auto}
 .ep{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
-.ep .art{width:64px;height:64px;border-radius:16px;background:var(--terra);display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:#f4ede1}
-.kicker{font-size:13px;color:var(--clay);font-weight:700}
+.ep .art{width:64px;height:64px;border-radius:16px;background:var(--terra);display:grid;place-items:center;font-family:var(--serif);font-size:26px}
+.today{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;border-color:var(--clay);text-decoration:none}
+.today .d{width:52px;height:56px;border-radius:14px;background:var(--terra);display:grid;place-items:center;text-align:center;line-height:1;font-family:var(--serif)}
+.today .d b{font-size:22px;font-weight:600;display:block}.today .d span{font-size:11px;font-family:var(--sans);font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;min-height:120px;position:relative}
+.tile{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;min-height:120px;color:inherit;text-align:left}
 .tile svg{width:28px;height:28px;color:var(--clay)}
-.tile h3{font-size:18px;margin-top:22px}
+.tile h3{font-size:18px;margin-top:18px}
 .tile p{font-size:14px;color:var(--mute);margin-top:4px}
 .tile.wide{grid-column:1/-1;min-height:0;display:flex;gap:14px;align-items:center}
 .tile.wide h3{margin:0}
-.install{display:none}
-.install.show{display:flex}
+.install{display:none}.install.show{display:flex}
 </style>
 <section class="view" id="v-accueil">
   <div class="hero">
     <img class="illu" src="logo-illu.png" alt="Illustration « Moi, psy ? » : une femme avec un casque et un micro devant un soleil terracotta" width="420" height="440">
-    <div class="txt">
-      <p class="greet" id="greet">Mbote,</p>
-      <h1>Moi, psy ?</h1>
-      <p class="lead">Un podcast qui explore la psychologie du quotidien, les émotions et <em style="font-family:var(--serif);color:var(--clay)">les petites (grandes) victoires.</em></p>
-    </div>
+    <p class="greet" id="greet">Mbote,</p>
+    <h1>Moi, psy ?</h1>
+    <p class="lead">Un podcast qui explore la psychologie du quotidien, les émotions et <em style="font-family:var(--serif);color:var(--clay)">les petites (grandes) victoires.</em></p>
   </div>
 
   <div class="stack" style="margin-top:16px">
-    <a class="card today" id="todayCard" href="#infos" style="text-decoration:none"></a>
+    <a class="card today" id="todayCard" href="#r-bonasavoir"></a>
     <a class="card ep" href="#episodes" style="text-decoration:none">
       <div class="art">S2</div>
-      <div>
-        <p class="kicker">Nouvel épisode · Saison 2</p>
-        <h3 style="margin-top:4px">Organiser son repos sous toutes ses formes</h3>
-      </div>
+      <div><p class="kicker">Nouvel épisode · Saison 2</p><h3 style="margin-top:4px">Organiser son repos sous toutes ses formes</h3></div>
     </a>
-
+    <a class="card" href="#ange" style="text-decoration:none;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center">
+      <img src="ange-portrait.jpg" alt="" width="96" height="120" style="width:96px;height:120px;object-fit:cover;object-position:50% 25%;border-radius:16px">
+      <div><h3>Coucou, moi c’est Makadi !</h3><p class="small muted" style="margin-top:6px">Derrière « Moi, psy ? », il y a une personne curieuse, émotive, parfois indécise, qui aime comprendre les autres et qui a longtemps essayé de mieux se comprendre elle-même. La psychologie est entrée dans ma vie bien avant que je sache qu’elle deviendrait une passion.</p><p class="small" style="margin-top:8px;color:var(--clay);font-weight:700">Faire connaissance →</p></div>
+    </a>
     <div class="tiles">
-      <a class="tile" href="#lettres">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        <h3>Écrire une lettre</h3><p>Anonyme, sans jugement</p>
-      </a>
-      <a class="tile" href="#humeur">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
-        <h3>Ma météo</h3><p>Comment je me sens</p>
-      </a>
-      <a class="tile wide" href="#idees">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
-        <div><h3>Idées reçues</h3><p>On démonte les clichés sur la santé mentale</p></div>
-      </a>
-      <a class="tile wide" href="#lectures">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg>
-        <div><h3>Lectures et musiques</h3><p>Ce qu’on lit, ce qu’on écoute, ce qui fait du bien</p></div>
-      </a>
-      <button class="tile wide install" id="installBtn" style="width:100%;text-align:left;color:inherit">
+      <a class="tile" href="#mukanda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><h3>Mukanda</h3><p>Écris une lettre anonyme</p></a>
+      <a class="tile" href="#meteo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg><h3>Météo ya motema</h3><p>Quel temps fait-il en toi ?</p></a>
+      <a class="tile wide" href="#explorer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><div><h3>Explorer</h3><p>Réfléchir, comprendre, découvrir, jouer</p></div></a>
+      <a class="tile wide" href="#parler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v10H9l-5 4z"/></svg><div><h3>Besoin d’en parler ?</h3><p>Partager, échanger, trouver de l’aide</p></div></a>
+      <a class="tile wide" href="#foliecriture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20c4-1 6-4 8-8l4-6 3 2-4 6c-2 4-5 6-11 6z"/></svg><div><h3>Foliécriture</h3><p>Les mots d’Ange</p></div></a>
+      <button class="tile wide install" id="installBtn" style="width:100%">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v8M8.5 11.5 12 15l3.5-3.5"/></svg>
-        <div><h3>Installer l’app</h3><p id="installHint">Ajoute « Moi, psy ? » à ton écran d’accueil</p></div>
+        <div><h3>Installer l’app</h3><p>Ajoute « Moi, psy ? » à ton écran d’accueil</p></div>
       </button>
     </div>
     <div class="nl-slot"></div>
@@ -130,55 +137,46 @@ button{cursor:pointer}
   </div>
 </section>
 
-<!-- ============ ÉPISODES ============ -->
-<style>
-.eplist{display:grid;gap:12px;margin-top:18px}
-.epi{display:grid;gap:10px}
-.epi .meta{font-size:13px;color:var(--clay);font-weight:700}
-.links{display:flex;flex-wrap:wrap;gap:10px}
-.soon{border-style:dashed;background:transparent}
-</style>
+<!-- ============ ÉCOUTER ============ -->
 <section class="view" id="v-episodes">
   <h2>Écouter</h2>
   <p class="muted" style="margin-top:6px">Saison 2 en cours. Un épisode, une question du quotidien.</p>
-  <div class="eplist">
-    <article class="card epi">
-      <p class="meta">Saison 2 · Épisode 1</p>
+  <div class="stack" style="margin-top:18px">
+    <article class="card stack">
+      <p class="kicker">Saison 2 · Épisode 1</p>
       <h3>Organiser son repos sous toutes ses formes</h3>
       <p class="muted">Repos du corps, de la tête, du cœur : comment faire de la place pour souffler, vraiment.</p>
-      <div class="links" id="listenLinks"></div>
+      <div class="links listen"></div>
     </article>
-    <article class="card epi soon">
-      <p class="meta">Saison 2 · Épisode 2</p>
+    <article class="card stack soon">
+      <p class="kicker">Saison 2 · Épisode 2</p>
       <h3>Bientôt</h3>
       <p class="muted">Le prochain épisode arrive. Inscris-toi à la newsletter pour être prévenu·e.</p>
     </article>
-    <article class="card epi">
-      <p class="meta">Saison 1</p>
+    <article class="card stack">
+      <p class="kicker">Saison 1</p>
       <h3>Tous les épisodes de la saison 1</h3>
       <p class="muted">À réécouter sur ta plateforme préférée.</p>
-      <div class="links" id="s1Links"></div>
+      <div class="links listen"></div>
     </article>
   </div>
 </section>
 
-<!-- ============ LETTRES ============ -->
+<!-- ============ MUKANDA ============ -->
 <style>
-textarea{width:100%;min-height:180px;resize:vertical;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:16px;line-height:1.6}
-input[type=text]{width:100%;min-height:48px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px}
-label{font-size:14px;color:var(--mute);display:block;margin-bottom:6px}
+.mk-title{font-size:44px;letter-spacing:.01em}
+.mk-sub{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--clay);margin-top:6px}
+.count{font-size:13px;color:var(--mute);text-align:right;margin-top:4px}
 .letter{font-family:var(--serif);font-size:17px;line-height:1.55}
 .letter footer{font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:10px}
-.ok{display:none;background:var(--card2);border-radius:16px;padding:14px}
-.ok.show{display:block}
-.count{font-size:13px;color:var(--mute);text-align:right;margin-top:4px}
 </style>
-<section class="view" id="v-lettres">
-  <h2>Lettres anonymes</h2>
-  <p class="muted" style="margin-top:6px">Ce que tu ne dis à personne, tu peux l’écrire ici. Pas de nom, pas de jugement.</p>
+<section class="view" id="v-mukanda">
+  <p class="kicker">En lingala, mukanda signifie « lettre »</p>
+  <h2 class="mk-title" style="margin-top:6px">Mukanda</h2>
+  <p class="mk-sub">Les mots qu’on n’ose pas toujours dire.</p>
   <form class="card stack" id="letterForm" style="margin-top:18px">
     <div>
-      <label for="lt">Ta lettre</label>
+      <label for="lt">Écris une lettre anonyme</label>
       <textarea id="lt" maxlength="2000" placeholder="Cher moi, ce matin…" required></textarea>
       <p class="count"><span id="cnt">0</span> / 2000</p>
     </div>
@@ -187,161 +185,298 @@ label{font-size:14px;color:var(--mute);display:block;margin-bottom:6px}
       <input type="text" id="sig" maxlength="40" placeholder="Une lectrice de Kin, quelqu’un qui va mieux…">
     </div>
     <button class="btn" type="submit">Déposer ma lettre</button>
-    <p class="demo">Version de démonstration : la lettre reste sur ton téléphone. L’envoi en ligne arrive avec la version finale du site.</p>
+    <p class="demo">Pour l’instant, ta lettre reste sur ton téléphone : personne d’autre ne la lit. L’envoi anonyme et sécurisé à Ange arrivera avec la prochaine version du site. Aucune lettre ne sera jamais publiée sans validation.</p>
   </form>
   <div class="ok" id="letterOk" role="status" style="margin-top:12px">Merci. Ta lettre est déposée. Écrire, c’est déjà prendre soin de soi.</div>
-
-  <h3 style="margin-top:28px">Lettres reçues</h3>
-  <p class="small muted" style="margin-top:4px">Exemples de lettres, écrits pour la démonstration.</p>
+  <h3 style="margin-top:28px">Mes lettres</h3>
+  <p class="small muted" style="margin-top:4px">Visibles seulement sur ce téléphone.</p>
   <div class="stack" id="letters" style="margin-top:12px"></div>
-  <p class="small muted" style="margin-top:18px">« Moi, psy ? » est un espace d’écoute, pas un lieu de soin.</p>
+  <p class="small muted" style="margin-top:18px">« Moi, psy ? » est un espace d’écoute, pas un lieu de soin. <a href="#parler" style="color:var(--clay)">Besoin d’en parler ?</a></p>
 </section>
 
-<!-- ============ LECTURES ============ -->
+<!-- ============ MÉTÉO YA MOTEMA ============ -->
 <style>
-.reco{display:grid;gap:12px}
-.reco .row{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
-.reco .ic{width:40px;height:40px;border-radius:12px;background:var(--terra);display:grid;place-items:center;color:var(--ink)}
-.reco .ic svg{width:20px;height:20px}
-.reco .t{font-family:var(--serif);font-size:18px;line-height:1.25}
-.reco .a{font-size:14px;color:var(--mute)}
-.reco .why{font-family:var(--serif);font-style:italic;color:var(--clay)}
-.share-item{display:grid;gap:8px}
-.share-item footer{font-size:13px;color:var(--mute)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+.mt-q{font-family:var(--serif);font-size:clamp(28px,8vw,36px);line-height:1.1}
+.sits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.sit{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px 6px 10px;display:grid;justify-items:center;gap:6px;text-align:center;font-size:13px;line-height:1.2;min-height:104px}
+.sit .ic{width:46px;height:46px;border-radius:50%;background:var(--card2);display:grid;place-items:center;color:var(--clay)}
+.sit .ic svg{width:26px;height:26px}
+.sit[aria-pressed=true]{background:var(--terra);border-color:var(--terra)}
+.sit[aria-pressed=true] .ic{background:rgba(244,237,225,.18);color:var(--ink)}
+.res{display:none;margin-top:14px}.res.show{display:block}
+.res .big{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
+.res .big .ic{width:64px;height:64px;border-radius:50%;background:var(--terra);display:grid;place-items:center}
+.res .big .ic svg{width:34px;height:34px}
+.sens{font-family:var(--serif);font-size:19px;line-height:1.4;margin-top:12px}
+.equip{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.eq{display:grid;justify-items:center;gap:6px;width:92px;text-align:center;font-size:12.5px}
+.eq .ic{width:64px;height:64px;border-radius:20px;background:var(--ink);color:var(--bg);display:grid;place-items:center;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--terra)}
+.eq:nth-child(2n) .ic{transform:rotate(4deg)}
+.eq .ic svg{width:34px;height:34px}
+.astuce{font-style:italic;font-family:var(--serif);color:var(--clay);margin-top:12px}
+.hist{display:grid;gap:0}
+.hist .r{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.hist .r:first-child{border-top:0}
+.hist .r .ic{width:36px;height:36px;border-radius:50%;background:var(--card2);display:grid;place-items:center;color:var(--clay)}
+.hist .r .ic svg{width:20px;height:20px}
+.expr{font-family:var(--serif);font-size:26px;line-height:1.15}
 </style>
-<section class="view" id="v-lectures">
-  <h2>Lectures et musiques</h2>
-  <p class="muted" style="margin-top:6px">Ce qu’on lit, ce qu’on écoute, ce qui nous fait du bien. Ma lecture, et les vôtres.</p>
+<section class="view" id="v-meteo">
+  <p class="kicker">Météo ya motema</p>
+  <h2 class="mt-q" style="margin-top:6px">Quel temps fait-il en toi aujourd’hui ?</h2>
+  <p class="muted" style="margin-top:8px">Pas de soleil ni de nuages ici : choisis la situation du quotidien qui te ressemble le plus.</p>
+  <div class="sits" id="sits" role="group" aria-label="Situations"></div>
 
-  <article class="card reco" style="margin-top:18px" id="angeReco"></article>
+  <div class="res card" id="res" aria-live="polite"></div>
 
-  <form class="card stack" id="readForm" style="margin-top:12px">
-    <div><p class="kicker">À toi</p><h3 style="margin-top:4px">Partage ta lecture</h3></div>
-    <div class="two">
-      <div><label for="rTitre">Livre</label><input type="text" id="rTitre" maxlength="80" required placeholder="Titre du livre"></div>
-      <div><label for="rAuteur">Auteur ou autrice</label><input type="text" id="rAuteur" maxlength="60" placeholder="Nom"></div>
-    </div>
-    <div><label for="rWhy">Ce qu’il t’a apporté (facultatif)</label><textarea id="rWhy" maxlength="400" style="min-height:96px" placeholder="Il m’a appris à…"></textarea></div>
-    <div><label for="rMusique">Ta musique favorite du moment</label><input type="text" id="rMusique" maxlength="80" placeholder="Titre – artiste"></div>
-    <div><label for="rNom">Prénom ou pseudo (facultatif)</label><input type="text" id="rNom" maxlength="40" placeholder="Comment signer ?"></div>
-    <button class="btn" type="submit">Partager avec Ange</button>
-    <p class="small muted">Ton application e-mail s’ouvre avec ta lecture déjà écrite : il te suffit d’envoyer. Ange choisit ensuite les lectures à partager ici.</p>
+  <div class="card" style="margin-top:14px">
+    <h3>Mon historique</h3>
+    <p class="small muted" style="margin-top:4px">Visible seulement sur ce téléphone, jamais publié.</p>
+    <div class="hist" id="hist" style="margin-top:10px"></div>
+    <button class="btn ghost sm" id="histClear" style="margin-top:10px;display:none">Effacer mon historique</button>
+  </div>
+
+  <div class="card soon" style="margin-top:12px">
+    <p class="kicker">Bientôt</p>
+    <h3 style="margin-top:6px">Le baromètre collectif</h3>
+    <p class="muted small" style="margin-top:6px">Toutes les météos réunies, de façon anonyme et regroupée, pour voir quel temps il fait dans la communauté. Tes choix personnels ne seront jamais rendus publics.</p>
+  </div>
+
+  <h2 style="margin-top:36px">On dit ça comment ?</h2>
+  <p class="muted" style="margin-top:6px">Les expressions de chez nous pour dire ce qu’on vit. En lingala, swahili, tshiluba, kikongo, français ou un mélange de tout ça.</p>
+  <div class="stack" id="exprs" style="margin-top:16px"></div>
+  <form class="card stack" id="exprForm" style="margin-top:12px">
+    <div><p class="kicker">À toi</p><h3 style="margin-top:4px">Propose une expression</h3></div>
+    <div><label for="exE">L’expression, telle qu’on la dit</label><input type="text" id="exE" maxlength="120" required></div>
+    <div><label for="exL">La langue</label>
+      <select id="exL" required><option value="">Choisis…</option><option>Lingala</option><option>Swahili</option><option>Tshiluba</option><option>Kikongo</option><option>Français</option><option>Mélange de langues</option><option>Autre langue locale</option></select></div>
+    <div><label for="exS">Ce qu’elle veut dire, pour toi</label><textarea id="exS" maxlength="400" style="min-height:90px" required></textarea></div>
+    <div><label for="exC">Quand est-ce qu’on l’emploie ?</label><textarea id="exC" maxlength="400" style="min-height:80px"></textarea></div>
+    <div><label for="exV">Ville ou province (facultatif)</label><input type="text" id="exV" maxlength="60"></div>
+    <button class="btn" type="submit">Proposer à Ange</button>
+    <p class="small muted">Ton application e-mail s’ouvre avec ta proposition déjà écrite. Ange la lit avant toute publication, et l’expression reste telle que tu l’as écrite.</p>
   </form>
-  <div class="ok" id="readOk" role="status" style="margin-top:12px">Merci ! Envoie l’e-mail qui vient de s’ouvrir pour que ta lecture arrive jusqu’à Ange.</div>
-
-  <h3 style="margin-top:28px">Vos lectures</h3>
-  <div class="stack" id="reads" style="margin-top:12px"></div>
+  <div class="ok" id="exprOk" role="status" style="margin-top:12px">Merci ! Envoie l’e-mail qui vient de s’ouvrir pour que ton expression arrive jusqu’à Ange.</div>
 </section>
 
-<!-- ============ INFOS ============ -->
+<!-- ============ EXPLORER ============ -->
 <style>
-.today{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;border-color:var(--clay)}
-.today .d{width:52px;height:56px;border-radius:14px;background:var(--terra);display:grid;place-items:center;text-align:center;line-height:1;font-family:var(--serif)}
-.today .d b{font-size:22px;font-weight:600;display:block}.today .d span{font-size:11px;font-family:var(--sans);font-weight:700}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
-.stat{display:grid;gap:4px}
+.rub{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-decoration:none}
+.rub .ic{width:44px;height:44px;border-radius:14px;background:var(--terra);display:grid;place-items:center}
+.rub .ic svg{width:22px;height:22px}
+.rub .n{font-size:12px;color:var(--mute)}
+.grp{margin-top:24px}
+.grp>p{margin-bottom:10px}
+.hit{display:block;text-decoration:none;padding:10px 0;border-top:1px solid var(--line)}
+.hit:first-child{border-top:0}
+.feat{background:var(--terra);border-color:var(--terra)}
+</style>
+<section class="view" id="v-explorer">
+  <h2>Explorer</h2>
+  <p class="muted" style="margin-top:6px">Réfléchir, comprendre, s’informer, découvrir, jouer. Ici, on lit ; le podcast, lui, on l’écoute.</p>
+  <div style="margin-top:16px"><label for="q" class="sr">Rechercher</label><input type="search" id="q" placeholder="Rechercher un sujet, un chiffre, une loi…" autocomplete="off"></div>
+  <div class="card" id="hits" style="margin-top:10px;display:none"></div>
+  <div id="featured" class="stack" style="margin-top:16px"></div>
+  <div class="grp"><p class="kicker">Pour réfléchir et comprendre</p><div class="stack" id="grp1"></div></div>
+  <div class="grp"><p class="kicker">Pour découvrir et participer</p><div class="stack" id="grp2"></div></div>
+</section>
+
+<!-- RUBRIQUES (remplies par le script) -->
+<section class="view" id="v-r-reflexion"></section>
+<section class="view" id="v-r-parole"></section>
+<section class="view" id="v-r-bonasavoir"></section>
+<section class="view" id="v-r-chiffres"></section>
+<section class="view" id="v-r-agenda"></section>
+<section class="view" id="v-r-tuyaux"></section>
+<section class="view" id="v-r-yebela"></section>
+<section class="view" id="v-r-masano"></section>
+<style>
 .stat .v{font-family:var(--serif);font-size:32px;line-height:1.05;color:var(--clay)}
 .src{font-size:13px;color:var(--mute)}.src a{color:var(--mute)}
-.law{display:grid;gap:6px}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--card2);color:var(--clay);margin-right:6px}
-.cal{display:grid;gap:0}
 .cal .r{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .cal .r:first-child{border-top:0}
 .cal .r b{font-family:var(--serif);font-weight:600;color:var(--clay);white-space:nowrap}
 .cal .r.now b,.cal .r.now p{color:var(--ink)}
-h3.sec{margin-top:28px}
+.art-body{display:grid;gap:12px;margin-top:12px;font-size:17px;line-height:1.65}
+.reco .row{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.reco .ic{width:40px;height:40px;border-radius:12px;background:var(--terra);display:grid;place-items:center}
+.reco .ic svg{width:20px;height:20px}
+.reco .t{font-family:var(--serif);font-size:18px;line-height:1.25}
+.why{font-family:var(--serif);font-style:italic;color:var(--clay)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+.quiz .opt{display:flex;gap:10px}
+.quiz .opt button{flex:1}
+.quiz .fb{display:none;margin-top:10px}.quiz .fb.show{display:block}
+.qok{color:#cfe8c4}.qno{color:#f1b8a4}
+.score{font-family:var(--serif);font-size:44px;color:var(--clay);line-height:1}
+.expired{opacity:.6}
 </style>
-<section class="view" id="v-infos">
-  <h2>Infos et repères</h2>
-  <p class="muted" style="margin-top:6px">Journées mondiales, chiffres clés, lois et politiques, bons plans.</p>
-  <div id="infoToday" style="margin-top:18px"></div>
 
-  <h3 class="sec">Chiffres clés</h3>
-  <div class="chips" id="paysChips" role="group" aria-label="Filtrer par pays"></div>
-  <div class="stack" id="stats" style="margin-top:12px"></div>
-
-  <h3 class="sec">Lois, politiques et plans</h3>
-  <div class="stack" id="laws" style="margin-top:12px"></div>
-
-  <h3 class="sec">Bons plans</h3>
-  <div class="stack" id="plans" style="margin-top:12px"></div>
-
-  <h3 class="sec">Calendrier des journées</h3>
-  <div class="card cal" id="cal" style="margin-top:12px"></div>
-  <p class="small muted" style="margin-top:18px">Chaque chiffre renvoie à sa source. « Moi, psy ? » est un espace d’écoute, pas un lieu de soin.</p>
-</section>
-
-<!-- ============ HUMEUR ============ -->
+<!-- ============ FOLIÉCRITURE ============ -->
 <style>
-.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
-.mood{border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:12px 2px 10px;display:grid;justify-items:center;gap:6px;font-size:12.5px;min-height:84px}
-.mood svg{width:30px;height:30px}
-.mood[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#f4ede1}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center;font-size:12px;color:var(--mute)}
-.week .dot{height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;margin-bottom:4px;color:var(--ink)}
-.week .dot svg{width:20px;height:20px}
-.week .today{color:var(--clay);font-weight:700}
+.folie-t{font-family:var(--serif);font-style:italic;font-weight:400;font-size:46px;line-height:1}
+.poem{padding:26px 22px;border-radius:4px 24px 24px 4px;border-left:3px solid var(--terra);background:linear-gradient(var(--card),var(--card))}
+.poem h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px}
+.poem .d{font-size:13px;color:var(--mute);margin-top:4px}
+.poem .body{font-family:var(--serif);font-size:18px;line-height:1.75;margin-top:16px;display:grid;gap:14px;white-space:pre-line}
 </style>
-<section class="view" id="v-humeur">
-  <h2>Ma météo intérieure</h2>
-  <p class="muted" style="margin-top:6px">Aujourd’hui, le temps dans ma tête, c’est plutôt…</p>
-  <div class="card" style="margin-top:18px">
-    <div class="moods" id="moods"></div>
-    <p id="moodMsg" class="small muted" style="margin-top:14px;min-height:1.5em" role="status"></p>
-  </div>
-  <div class="card" style="margin-top:12px">
-    <h3>Ma semaine</h3>
-    <div class="week" id="week"></div>
-  </div>
-  <div class="card soon" style="margin-top:12px;border:1px dashed var(--line);background:transparent">
-    <p class="kicker">Bientôt</p>
-    <h3 style="margin-top:6px">Le baromètre collectif</h3>
-    <p class="muted" style="margin-top:6px">Toutes les météos réunies, de façon anonyme, pour voir comment va la communauté.</p>
-  </div>
-  <p class="demo" style="margin-top:12px">Ta météo reste sur ton téléphone. Rien n’est envoyé.</p>
+<section class="view" id="v-foliecriture">
+  <h2 class="folie-t">Foliécriture</h2>
+  <p class="why" style="margin-top:10px;font-size:18px">Des mots qui me traversent : fragments de vie, pensées, poèmes, petits récits.</p>
+  <div class="stack" id="folie" style="margin-top:22px"></div>
 </section>
 
-<!-- ============ IDÉES REÇUES ============ -->
+<!-- ============ BESOIN D’EN PARLER ? ============ -->
 <style>
-.myth{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:10px}
-.myth q{font-family:var(--serif);font-size:20px;line-height:1.3;quotes:"« " " »"}
-.myth .ans{display:none;color:var(--ink)}
-.myth[aria-expanded=true]{background:var(--card2)}
-.myth[aria-expanded=true] .ans{display:block}
-.myth .hint{font-size:13px;color:var(--clay);font-weight:700}
+.door{display:grid;gap:10px}
+.door .num{font-family:var(--serif);font-size:15px;color:var(--clay)}
+.struct{padding:12px 0;border-top:1px solid var(--line)}
+.struct:first-child{border-top:0}
 </style>
-<section class="view" id="v-idees">
-  <h2>Idées reçues</h2>
-  <p class="muted" style="margin-top:6px">On les entend partout. Touche une carte pour la démonter.</p>
-  <div class="stack" id="myths" style="margin-top:18px"></div>
+<section class="view" id="v-parler">
+  <h2>Besoin d’en parler ?</h2>
+  <p class="muted" style="margin-top:6px">Ici, on t’écoute sans te juger. Choisis ce qui te ressemble aujourd’hui.</p>
+  <div class="chips" style="margin-top:14px">
+    <a class="chip" href="#parler-partager" style="display:inline-flex;align-items:center;text-decoration:none">Partager</a>
+    <a class="chip" href="#parler-echanger" style="display:inline-flex;align-items:center;text-decoration:none">Échanger</a>
+    <a class="chip" href="#parler-aide" style="display:inline-flex;align-items:center;text-decoration:none">Trouver de l’aide</a>
+  </div>
+
+  <article class="card door" id="parler-partager" style="margin-top:18px">
+    <p class="num">1</p>
+    <h3>J’ai quelque chose à partager</h3>
+    <p class="muted">Une lettre, une préoccupation, un témoignage. Tu peux rester anonyme : pas de nom, pas de jugement.</p>
+    <a class="btn" href="#mukanda" style="justify-self:start">Écrire dans Mukanda</a>
+  </article>
+
+  <form class="card door" id="parler-echanger" style="margin-top:12px">
+    <p class="num">2</p>
+    <h3>Je souhaite échanger</h3>
+    <p class="muted">Propose un sujet de discussion, ou dis-nous si tu aimerais participer à un épisode de « Moi, psy ? ».</p>
+    <div class="chips" id="exType" role="group" aria-label="Type de demande">
+      <button type="button" class="chip" data-v="Proposer un sujet" aria-pressed="true">Proposer un sujet</button>
+      <button type="button" class="chip" data-v="Participer à un épisode" aria-pressed="false">Participer à un épisode</button>
+    </div>
+    <div><label for="exMsg">Ton sujet ou ton envie, en quelques mots</label><textarea id="exMsg" maxlength="800" style="min-height:110px" required></textarea></div>
+    <div class="two">
+      <div><label for="exNom">Prénom ou pseudo</label><input type="text" id="exNom" maxlength="40" autocomplete="given-name"></div>
+      <div><label for="exContact">E-mail ou WhatsApp</label><input type="text" id="exContact" maxlength="80" required></div>
+    </div>
+    <div><label>Tes disponibilités</label>
+      <div class="chips" id="exDispo">
+        <button type="button" class="chip" aria-pressed="false">Matin</button>
+        <button type="button" class="chip" aria-pressed="false">Après-midi</button>
+        <button type="button" class="chip" aria-pressed="false">Soir</button>
+        <button type="button" class="chip" aria-pressed="false">Week-end</button>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="exOkBox" required> J’accepte qu’Ange utilise ces coordonnées uniquement pour me recontacter à ce sujet.</label>
+    <button class="btn" type="submit" style="justify-self:start">Envoyer à Ange</button>
+    <p class="small muted">Ton application e-mail s’ouvre avec ton message déjà écrit. Tes coordonnées ne sont jamais publiées.</p>
+    <div class="ok" id="echOk" role="status">Merci ! Envoie l’e-mail qui vient de s’ouvrir : Ange te répondra.</div>
+  </form>
+
+  <article class="card door" id="parler-aide" style="margin-top:12px">
+    <p class="num">3</p>
+    <h3>J’ai besoin d’aide</h3>
+    <p class="muted">« Moi, psy ? » est un espace d’écoute, pas un lieu de soin : on ne propose pas de consultation ici. Ces structures spécialisées en santé mentale peuvent t’accueillir.</p>
+    <p class="small" style="border-left:2px solid var(--terra);padding-left:10px">Si tu te sens en danger maintenant, va aux urgences de l’hôpital le plus proche ou demande à une personne de confiance de t’y accompagner.</p>
+    <div id="structs"></div>
+    <p class="small muted">Parler à un médecin de ton centre de santé, à une personne de confiance ou à un proche est aussi un premier pas. Informations publiques, à vérifier avant de te déplacer.</p>
+  </article>
 </section>
 
-<!-- ============ À PROPOS ============ -->
-<section class="view" id="v-apropos">
-  <h2>À propos</h2>
-  <div class="card stack" style="margin-top:18px">
-    <p>« Moi, psy ? » est un podcast qui explore la psychologie du quotidien, les émotions et les petites (grandes) victoires.</p>
-    <p>Présenté par <strong>Ange Makadi</strong>.</p>
-    <p class="muted">Ici, on parle santé mentale sans tabou, en français, avec chaleur. « Moi, psy ? » est un espace d’écoute, pas un lieu de soin.</p>
+<!-- ============ COUCOU, MOI C’EST MAKADI ! ============ -->
+<style>
+.ange-hero{display:grid;gap:16px}
+.ange-hero img{width:100%;aspect-ratio:4/5;max-height:460px;object-fit:cover;object-position:50% 30%;border-radius:24px;display:block}
+.ange-hero .intro{font-family:var(--serif);font-size:19px;line-height:1.5}
+.story{position:relative;margin-top:28px;padding-left:26px}
+.story::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.step{position:relative;padding-bottom:30px}
+.step::before{content:"";position:absolute;left:-26px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--terra);border:3px solid var(--bg)}
+.step .when{font-size:13px;font-weight:700;color:var(--clay)}
+.step h3{margin-top:4px}
+.step .lede{font-family:var(--serif);font-style:italic;color:var(--clay);margin-top:6px}
+.step .txt{margin-top:8px;display:grid;gap:10px}
+.step figure{margin:12px 0 0}
+.step figure img{width:100%;height:auto;aspect-ratio:4/3;border-radius:18px;display:block;object-fit:cover;object-position:50% 35%}
+.step figure img.wide{aspect-ratio:auto}
+.slot{margin-top:12px;border:1px dashed var(--line);border-radius:18px;min-height:120px;display:grid;place-items:center;text-align:center;padding:16px;font-size:13px;color:var(--mute)}
+.pending{font-size:13px;color:var(--mute);border-left:2px solid var(--clay);padding-left:10px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.duo img{aspect-ratio:3/4!important}
+.xcard{display:flex;gap:12px;align-items:center;margin-top:12px;text-decoration:none}
+.xcard b{font-family:var(--serif);font-size:22px;width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+</style>
+<section class="view" id="v-ange">
+  <div class="ange-hero">
+    <img src="ange-portrait.jpg" alt="Ange Makadi, en kimono en wax rouge, prend un selfie dans un miroir" width="750" height="1000">
+    <h2>Coucou, moi c’est Makadi !</h2>
+    <p class="intro">Derrière « Moi, psy ? », il y a une personne curieuse, émotive, parfois indécise, qui aime comprendre les autres et qui a longtemps essayé de mieux se comprendre elle-même. La psychologie est entrée dans ma vie bien avant que je sache qu’elle deviendrait une passion.</p>
   </div>
-  <div class="card stack" style="margin-top:12px">
+  <h3 style="margin-top:28px">Faisons connaissance</h3>
+  <p data-recit-inline="intro" style="font-family:var(--serif);font-style:italic;color:var(--clay);font-size:18px;margin-top:6px"></p>
+  <div class="story">
+    <article class="step">
+      <p class="when">Qui je suis</p>
+      <h3>Mon caractère</h3>
+      <div class="txt" data-recit="caractere"></div>
+      <figure><img src="ange-avion.jpg" alt="Selfie d’Ange dans un avion, la moue boudeuse" width="750" height="1000" loading="lazy"></figure>
+    </article>
+    <article class="step">
+      <p class="when">L’enfance</p>
+      <h3>Grandir avec mon frère jumeau</h3>
+      <div class="txt" data-recit="enfance"></div>
+      <div class="slot">Photo à venir : l’enfance, avec mon frère jumeau</div>
+    </article>
+    <article class="step">
+      <p class="when">L’enfance · Maurice Tièche</p>
+      <h3>Ma première rencontre avec la psychologie</h3>
+      <p class="lede"><em>Guide pratique d’éducation familiale</em> et <em>Guide de formation personnelle</em>.</p>
+      <div class="txt" data-recit="tieche"></div>
+      <div class="slot">Photo à venir : mes exemplaires des livres de Maurice Tièche</div>
+    </article>
+    <article class="step">
+      <p class="when">2024</p>
+      <h3>Et puis, il y a eu Pierre Daco…</h3>
+      <p class="lede"><em>Les prodigieuses victoires de la psychologie</em>.</p>
+      <div class="txt" data-recit="daco"></div>
+      <div class="slot">Photo à venir : mon exemplaire du livre de Pierre Daco</div>
+    </article>
+    <article class="step">
+      <p class="when">Juin 2024</p>
+      <h3>Des premiers tweets…</h3>
+      <div class="txt" data-recit="x"></div>
+      <a class="card xcard" href="https://x.com/ange_makadi/status/1799437630150504949" target="_blank" rel="noopener"><b>𝕏</b><span><strong>@ange_makadi</strong><br><span class="small muted">Voir le post du 8 juin 2024 ↗</span></span></a>
+    </article>
+    <article class="step">
+      <p class="when">De l’écrit à l’audio</p>
+      <h3>… à « Moi, psy ? »</h3>
+      <div class="txt" data-recit="podcast"></div>
+      <figure class="duo">
+        <img src="ange-landila.jpg" alt="Ange lors d’un événement, devant des kakémonos" width="750" height="1000" loading="lazy">
+        <img src="ange-objets.jpg" alt="Casque audio, lunettes, un livre de Dany Laferrière et un éventail en tissu wax" width="750" height="1000" loading="lazy">
+      </figure>
+      <figure><img class="wide" src="moipsy-banniere.jpg" alt="Bannière « Moi, psy ? », le podcast de la psychologie du quotidien, présenté par Ange Makadi" width="1200" height="203" loading="lazy" style="border-radius:12px"></figure>
+    </article>
+    <article class="step">
+      <p class="when">Et maintenant</p>
+      <h3>Aujourd’hui, pourquoi continuer ?</h3>
+      <div class="txt" data-recit="vision"></div>
+      <figure><img src="ange-coucher-soleil.jpg" alt="Coucher de soleil doré à travers les arbres" width="750" height="1000" loading="lazy"></figure>
+    </article>
+  </div>
+  <p data-recit-inline="fin" style="font-family:var(--serif);font-size:24px;line-height:1.25;text-align:center;margin:0 0 28px;text-wrap:balance"></p>
+  <div class="card stack">
     <h3>Écrire à Ange</h3>
     <p class="muted small">marieange.makadi@gmail.com</p>
-    <div class="links">
-      <a class="btn" href="mailto:marieange.makadi@gmail.com">Envoyer un e-mail</a>
-    </div>
+    <div class="links"><a class="btn" href="mailto:marieange.makadi@gmail.com">Envoyer un e-mail</a></div>
   </div>
   <div class="nl-slot" style="margin-top:12px"></div>
   <div class="social-slot" style="margin-top:12px"></div>
-  <div class="card soon" style="margin-top:12px;border:1px dashed var(--line);background:transparent">
-    <p class="kicker">Bientôt</p>
-    <p style="margin-top:6px">Un coin culture et un jeu de mots croisés.</p>
-  </div>
-  <p class="small muted" style="margin-top:18px">Aucune donnée personnelle n’est collectée sur ce site de démonstration.</p>
+  <p class="small muted" style="margin-top:18px">« Moi, psy ? » est un espace d’écoute, pas un lieu de soin.</p>
 </section>
 
 </div>
@@ -356,20 +491,37 @@ h3.sec{margin-top:28px}
 .sheet{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.5);display:none;align-items:flex-end}
 .sheet.show{display:flex}
 .sheet .in{background:var(--card);width:100%;max-width:560px;margin:0 auto;border-radius:24px 24px 0 0;padding:22px 20px calc(var(--bot) + 22px)}
+.menu a{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-top:1px solid var(--line);text-decoration:none;font-family:var(--serif);font-size:19px}
+.menu a:first-child{border-top:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <div class="tabs"><nav aria-label="Navigation principale">
-  <a href="#accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
-  <a href="#episodes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>Écouter</a>
-  <a href="#lettres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Lettres</a>
-  
-  <a href="#lectures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg>Lectures</a>
-  <a href="#infos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Infos</a>
+  <a href="#accueil" data-tab="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="#episodes" data-tab="episodes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>Écouter</a>
+  <a href="#mukanda" data-tab="mukanda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Mukanda</a>
+  <a href="#meteo" data-tab="meteo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Météo</a>
+  <a href="#explorer" data-tab="explorer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Explorer</a>
 </nav></div>
+
+<div class="sheet" id="menuSheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="in">
+    <nav class="menu">
+      <a href="#ange">Coucou, moi c’est Makadi ! <span>→</span></a>
+      <a href="#foliecriture">Foliécriture <span>→</span></a>
+      <a href="#parler">Besoin d’en parler ? <span>→</span></a>
+      <a href="#mukanda">Mukanda <span>→</span></a>
+      <a href="#meteo">Météo ya motema <span>→</span></a>
+      <a href="#explorer">Explorer <span>→</span></a>
+      <a href="#episodes">Écouter le podcast <span>→</span></a>
+    </nav>
+    <button class="btn ghost" id="menuClose" style="width:100%;margin-top:12px">Fermer</button>
+  </div>
+</div>
 
 <div class="sheet" id="iosSheet" role="dialog" aria-modal="true" aria-labelledby="iosT">
   <div class="in stack">
     <h3 id="iosT">Installer sur iPhone</h3>
-    <p>1. Touche le bouton <strong>Partager</strong> en bas de Safari.</p>
+    <p>1. Touche le bouton <strong>Partager</strong> de Safari.</p>
     <p>2. Choisis <strong>Sur l’écran d’accueil</strong>.</p>
     <p>3. Touche <strong>Ajouter</strong>. « Moi, psy ? » s’ouvre ensuite comme une app.</p>
     <button class="btn" id="iosClose">J’ai compris</button>
@@ -389,48 +541,90 @@ const RESEAUX = [
   { n: 'X', u: 'https://x.com/moipsypodcast' },
   { n: 'YouTube', u: '' } // coller ici le lien de la chaîne YouTube
 ];
-// Adresse d’un formulaire newsletter (Brevo, Mailchimp…). Vide = inscription par e-mail.
-const NEWSLETTER_URL = '';
+const NEWSLETTER_URL = ''; // adresse d’un formulaire Brevo/Mailchimp ; vide = inscription par e-mail
 // ==========================================================
 
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nb = t => String(t).replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ');
+const paras = t => String(t || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(nb(p.trim()))}</p>`).join('');
 const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 };
+const mail = (sujet, corps) => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`; };
+const now = new Date();
+const pad = n => String(n).padStart(2, '0');
+const todayISO = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+const todayMD = todayISO.slice(5);
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const fDate = iso => { if (!iso) return ''; const d = new Date(iso + 'T12:00'); return isNaN(d) ? esc(iso) : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); };
+const shareRow = (titre, hash) => {
+  const url = location.origin + location.pathname + '#' + hash;
+  const txt = encodeURIComponent(titre + ' — Moi, psy ?');
+  return `<div class="share"><a href="https://wa.me/?text=${txt}%20${encodeURIComponent(url)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://x.com/intent/post?text=${txt}&url=${encodeURIComponent(url)}" target="_blank" rel="noopener">X</a><button type="button" data-copy="${esc(url)}">Copier le lien</button></div>`;
+};
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Lien copié ✓'; } catch(err) { b.textContent = b.dataset.copy; }
+});
 
-// Salutation qui tourne
+// ---------- Icônes ----------
+const I = {
+  embouteillage: '<rect x="2" y="10" width="9" height="6" rx="2"/><rect x="13" y="10" width="9" height="6" rx="2"/><circle cx="5" cy="17" r="1.5"/><circle cx="9" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/><circle cx="20" cy="17" r="1.5"/><path d="M4 10l1.5-3h4L11 10M15 10l1.5-3h4L22 10"/>',
+  delestage: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/><path d="M4 4l16 16"/>',
+  coupure: '<path d="M4 8h8a3 3 0 0 1 3 3v2"/><path d="M4 6v4M15 13h3"/><path d="M16.5 17.5c0 1-.7 1.8-1.5 1.8s-1.5-.8-1.5-1.8.7-2 1.5-3c.8 1 1.5 2 1.5 3z" stroke-dasharray="2 2"/>',
+  kozi: '<path d="M2 15c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M2 19c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M8 11V6l4-3 4 3v5"/>',
+  transport: '<path d="M6 3v18M6 4h10l-2 3 2 3H6"/><circle cx="17" cy="19" r="2"/><path d="M14 21l1-3"/>',
+  taux: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9v.01M18 15v.01"/>',
+  connexion: '<path d="M4 20v-3M9 20v-7M14 20v-4M19 20V8"/><path d="M15 4l4 4M19 4l-4 4"/>',
+  lowbat: '<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4"/><rect x="4" y="9" width="3" height="6" fill="currentColor" stroke="none"/>',
+  janviose: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15h6"/>',
+  ecouteurs: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
+  ligne11: '<path d="M8 3c1.5 0 2 1.5 2 3.5S9 12 9 14s-1 3-2.5 3S4 15.5 5 13s1-3 1-6 .5-4 2-4zM16 7c1.5 0 2 1.5 2 3.5S17 16 17 18s-1 3-2.5 3S12 19.5 13 17s1-3 1-6 .5-4 2-4z"/>',
+  chaussures: '<path d="M2 17v-4l5-1 3-4 3 2-1 3 8 2a2 2 0 0 1 2 2v1H2z"/><path d="M2 20h21"/>',
+  powerbank: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M13 6l-3 6h4l-3 6"/>',
+  lampe: '<path d="M8 3h8l-1 6H9z"/><rect x="9" y="9" width="6" height="11" rx="1.5"/><path d="M12 13v3"/>',
+  bouteille: '<path d="M10 2h4v3l2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-3z"/><path d="M8 13h8"/>',
+  bidon: '<path d="M5 7h11l3 3v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><path d="M14 7V4h3v3M8 12h6"/>',
+  bottes: '<path d="M5 2h6v12l4 2a3 3 0 0 1 2 3v2H5z"/><path d="M5 9h6"/>',
+  impermeable: '<path d="M9 3h6l2 3 4 3-2 3-2-1v10H7V11l-2 1-2-3 4-3z"/><path d="M12 6v15"/>',
+  parapluie: '<path d="M2 12a10 10 0 0 1 20 0z"/><path d="M12 12v7a2 2 0 0 1-4 0"/>',
+  calculatrice: '<rect x="5" y="2" width="14" height="20" rx="2"/><rect x="8" y="5" width="8" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/>',
+  carnet: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/>',
+  patience: '<path d="M6 2h12M6 22h12M7 2c0 5 10 5 10 10S7 17 7 22M17 2c0 5-10 5-10 10s10 5 10 10"/>',
+  eventail: '<path d="M12 20 3 9a12 12 0 0 1 18 0z"/><path d="M12 20 8 6M12 20V5M12 20l4-14"/>',
+  papiers: '<path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8"/>',
+  ventilateur: '<circle cx="12" cy="10" r="1.5"/><path d="M12 8.5c0-3 1-5 3-5s2 3-1.5 5M13.5 10.5c3 0 5 1 5 3s-3 2-5-1.5M10.5 11c-2.5 1.5-4.5 2-5.5.5s1.5-3 5.5-2"/><path d="M12 12v6M8 21h8"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
+  music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'
+};
+const EQ = { ecouteurs: 'Écouteurs', ligne11: 'Ligne 11', chaussures: 'Chaussures confortables', powerbank: 'Power bank', lampe: 'Lampe rechargeable', bouteille: 'Bouteille d’eau', bidon: 'Bidon d’eau', bottes: 'Bottes', impermeable: 'Imperméable', parapluie: 'Parapluie', calculatrice: 'Calculatrice', carnet: 'Carnet de budget', patience: 'Patience !', eventail: 'Éventail', papiers: 'Papiers en éventail', ventilateur: 'Ventilateur' };
+const svg = (k, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"${w ? ` width="${w}" height="${w}"` : ''}>${I[k] || I.janviose}</svg>`;
+
+// ---------- Accueil ----------
 const hellos = ['Mbote,', 'Jambo,', 'Bonjour,'];
 let hi = 0;
 setInterval(() => { hi = (hi + 1) % hellos.length; $('#greet').textContent = hellos[hi]; }, 3200);
+$$('.listen').forEach(el => { el.innerHTML = `<a class="btn" href="${esc(ECOUTE)}" target="_blank" rel="noopener">▶ Écouter sur ta plateforme</a>`; });
 
-// Liens d’écoute (Ausha renvoie vers Spotify, Apple Podcasts, Deezer…)
-const linkHtml = `<a class="btn" href="${esc(ECOUTE)}" target="_blank" rel="noopener">▶ Écouter sur ta plateforme</a>`;
-$('#listenLinks').innerHTML = linkHtml;
-$('#s1Links').innerHTML = linkHtml;
-
-const mail = (sujet, corps) => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`; };
-
-// Réseaux sociaux
 const socialHtml = `<div class="card stack"><h3>Suivre « Moi, psy ? »</h3><div class="links">${RESEAUX.filter(r => r.u).map(r => `<a class="btn ghost" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a>`).join('')}<a class="btn ghost" href="${esc(ECOUTE)}" target="_blank" rel="noopener">Podcast</a></div></div>`;
-document.querySelectorAll('.social-slot').forEach(el => { el.innerHTML = socialHtml; });
+$$('.social-slot').forEach(el => { el.innerHTML = socialHtml; });
 
-// Newsletter
 const nlHtml = `<form class="card stack nl-form">
   <div><p class="kicker">Newsletter</p><h3 style="margin-top:4px">La lettre de « Moi, psy ? »</h3>
-  <p class="muted" style="margin-top:6px">Les nouveaux épisodes, les lectures de la communauté et les rendez-vous, directement dans ta boîte mail.</p></div>
-  <div><label>Ton e-mail</label><input type="email" name="email" required autocomplete="email" placeholder="prenom@exemple.com" style="width:100%;min-height:48px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px"></div>
+  <p class="muted" style="margin-top:6px">Les nouveaux épisodes, les découvertes et les rendez-vous, directement dans ta boîte mail.</p></div>
+  <div><label>Ton e-mail</label><input type="email" name="email" required autocomplete="email" placeholder="prenom@exemple.com"></div>
   <div><label>Prénom (facultatif)</label><input type="text" name="prenom" maxlength="40" autocomplete="given-name"></div>
-  <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px"><input type="checkbox" name="ok" required style="width:20px;height:20px;margin-top:2px;accent-color:var(--terra)"> J’accepte de recevoir la newsletter de « Moi, psy ? ». Désinscription possible à tout moment.</label>
+  <label class="check"><input type="checkbox" name="ok" required> J’accepte de recevoir la newsletter de « Moi, psy ? ». Désinscription possible à tout moment.</label>
   <button class="btn" type="submit">Je m’inscris</button>
   <p class="small muted nl-ok" role="status"></p>
 </form>`;
-document.querySelectorAll('.nl-slot').forEach(el => { el.innerHTML = nlHtml; });
-document.querySelectorAll('.nl-form').forEach(f => f.addEventListener('submit', async e => {
+$$('.nl-slot').forEach(el => { el.innerHTML = nlHtml; });
+$$('.nl-form').forEach(f => f.addEventListener('submit', async e => {
   e.preventDefault();
-  const email = f.email.value.trim(), prenom = f.prenom.value.trim();
-  const ok = f.querySelector('.nl-ok');
+  const email = f.email.value.trim(), prenom = f.prenom.value.trim(), ok = f.querySelector('.nl-ok');
   if (NEWSLETTER_URL) {
     try { await fetch(NEWSLETTER_URL, { method: 'POST', mode: 'no-cors', body: new FormData(f) }); ok.textContent = 'Merci, ton inscription est bien enregistrée !'; f.reset(); }
     catch (err) { ok.textContent = 'Oups, l’inscription n’a pas marché. Réessaie dans un instant.'; }
@@ -440,168 +634,288 @@ document.querySelectorAll('.nl-form').forEach(f => f.addEventListener('submit', 
   }
 }));
 
-// Lectures
-const icoBook = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>';
-const icoMusic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
+// Journée du jour
+const J = (C.journees || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+const jToday = J.find(j => j.date === todayMD);
+const jShow = jToday || J.find(j => j.date > todayMD) || J[0];
+const lbl = date => { const [m, d] = date.split('-').map(Number); return { d, m: MOIS[m - 1] }; };
+const dayCard = (j, prefix) => { const l = lbl(j.date); return `<div class="d"><div><b>${l.d}</b><span>${l.m}</span></div></div><div><p class="kicker">${prefix}</p><h3 style="margin-top:2px;font-size:18px">${esc(j.nom)}</h3>${j.texte ? `<p class="small muted" style="margin-top:2px">${esc(j.texte)}</p>` : ''}</div>`; };
+if (jShow) $('#todayCard').innerHTML = dayCard(jShow, jToday ? 'Aujourd’hui' : 'Prochaine journée'); else $('#todayCard').remove();
+
+// ---------- Mukanda ----------
+const renderLetters = () => {
+  const mine = store.get('mp-lettres', []);
+  $('#letters').innerHTML = mine.length ? mine.map(l => `<article class="card letter"><p>${esc(l.t)}</p><footer>— ${esc(l.s || 'Anonyme')}${l.d ? ' · ' + new Date(l.d).toLocaleDateString('fr-FR') : ''}</footer></article>`).join('')
+    : '<p class="empty">Tes lettres apparaîtront ici, et seulement ici.</p>';
+};
+renderLetters();
+$('#lt').addEventListener('input', e => { $('#cnt').textContent = e.target.value.length; });
+$('#letterForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = $('#lt').value.trim(); if (!t) return;
+  const mine = store.get('mp-lettres', []); mine.unshift({ t, s: $('#sig').value.trim(), d: Date.now() }); store.set('mp-lettres', mine);
+  $('#lt').value = ''; $('#sig').value = ''; $('#cnt').textContent = '0';
+  $('#letterOk').classList.add('show'); renderLetters();
+});
+
+// ---------- Météo ya motema ----------
+const SIT = C.situations || [];
+const BESOINS = ['Du repos', 'Parler à quelqu’un', 'Du calme', 'Un coup de main', 'Me changer les idées', 'Rien de spécial'];
+let cur = null;
+const renderSits = () => {
+  $('#sits').innerHTML = SIT.map(s => `<button class="sit" data-k="${esc(s.cle)}" aria-pressed="${cur && cur.cle === s.cle}"><span class="ic">${svg(s.cle)}</span>${esc(s.nom)}</button>`).join('');
+};
+const histKey = 'mp-motema';
+const renderHist = () => {
+  const h = store.get(histKey, []);
+  $('#hist').innerHTML = h.length ? h.slice(0, 14).map(x => { const s = SIT.find(y => y.cle === x.s) || { nom: x.s, cle: x.s }; const d = new Date(x.d); return `<div class="r"><span class="ic">${svg(s.cle)}</span><div><p>${esc(s.nom)}</p>${x.b ? `<p class="small muted">Besoin : ${esc(x.b)}</p>` : ''}</div><span class="small muted">${d.getDate()} ${MOIS[d.getMonth()]}</span></div>`; }).join('')
+    : '<p class="small muted">Tes météos apparaîtront ici.</p>';
+  $('#histClear').style.display = h.length ? '' : 'none';
+};
+const showRes = s => {
+  const eqs = (s.equipements || []).filter(k => EQ[k]);
+  $('#res').innerHTML = `<div class="big"><span class="ic">${svg(s.cle)}</span><div><p class="kicker">Aujourd’hui en moi</p><h3 style="font-size:24px">${esc(s.nom)}${s.precision ? ` <span class="small muted" style="font-family:var(--sans)">(${esc(s.precision)})</span>` : ''}</h3></div></div>
+    <p class="sens">${esc(nb(s.sens))}</p>
+    ${eqs.length ? `<p class="kicker" style="margin-top:18px">Ton équipement du jour</p><div class="equip">${eqs.map(k => `<div class="eq"><span class="ic">${svg(k)}</span>${esc(EQ[k])}</div>`).join('')}</div>` : ''}
+    ${s.astuce ? `<p class="astuce">${esc(nb(s.astuce))}</p>` : ''}
+    <p class="kicker" style="margin-top:18px">Et toi, de quoi aurais-tu besoin ? <span class="muted" style="font-weight:400">(facultatif)</span></p>
+    <div class="chips" id="besoins" style="margin-top:8px">${BESOINS.map(b => `<button class="chip" aria-pressed="false">${esc(b)}</button>`).join('')}</div>
+    <p class="small muted" id="savedMsg" style="margin-top:12px" role="status">C’est noté dans ton historique.</p>`;
+  $('#res').classList.add('show');
+};
+const saveToday = (k, b) => {
+  const h = store.get(histKey, []);
+  const t = new Date(); const same = h[0] && new Date(h[0].d).toDateString() === t.toDateString();
+  const entry = { d: t.getTime(), s: k, b: b || '' };
+  if (same) h[0] = entry; else h.unshift(entry);
+  store.set(histKey, h.slice(0, 60)); renderHist();
+};
+renderSits(); renderHist();
+$('#sits').addEventListener('click', e => {
+  const b = e.target.closest('.sit'); if (!b) return;
+  cur = SIT.find(s => s.cle === b.dataset.k); renderSits(); showRes(cur); saveToday(cur.cle, '');
+  $('#res').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$('#res').addEventListener('click', e => {
+  const b = e.target.closest('#besoins .chip'); if (!b || !cur) return;
+  $$('#besoins .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+  saveToday(cur.cle, b.textContent); $('#savedMsg').textContent = 'C’est noté. Prends soin de toi.';
+});
+$('#histClear').addEventListener('click', () => { store.set(histKey, []); renderHist(); });
+
+$('#exprs').innerHTML = (C.expressions || []).map(x => `<article class="card"><p class="expr">« ${esc(x.expression)} »</p>${x.langue ? `<p style="margin-top:8px"><span class="tag">${esc(x.langue)}</span>${x.lieu ? `<span class="tag">${esc(x.lieu)}</span>` : ''}</p>` : ''}<p style="margin-top:10px">${esc(nb(x.sens))}</p>${x.contexte ? `<p class="small muted" style="margin-top:6px">${esc(x.contexte)}</p>` : ''}</article>`).join('');
+$('#exprForm').addEventListener('submit', e => {
+  e.preventDefault();
+  mail('« On dit ça comment ? » : une expression à proposer', `Bonjour Ange,\n\nVoici une expression pour « On dit ça comment ? » :\n\nExpression : ${$('#exE').value.trim()}\nLangue : ${$('#exL').value}\nCe qu’elle veut dire : ${$('#exS').value.trim()}\nQuand on l’emploie : ${$('#exC').value.trim() || '—'}\nVille ou province : ${$('#exV').value.trim() || '—'}`);
+  $('#exprOk').classList.add('show'); e.target.reset();
+});
+
+// ---------- Explorer : rubriques ----------
+const RUB = [
+  { id: 'reflexion', nom: 'Ça mérite réflexion', desc: 'Les grandes questions qui méritent qu’on s’y arrête : psychologie, philosophie, émotions, relations, société.', ic: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>', g: 1, n: () => (C.articles || []).length },
+  { id: 'parole', nom: 'La parole à…', desc: 'D’autres voix : chercheurs, philosophes, sociologues, écrivains, artistes, spécialistes.', ic: '<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8"/>', g: 1, n: () => (C.paroles || []).length },
+  { id: 'bonasavoir', nom: 'Bon à savoir', desc: 'Lois, politiques publiques, programmes, initiatives, journées internationales : expliqués.', ic: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', g: 1, n: () => (C.textes || []).length + J.length },
+  { id: 'chiffres', nom: 'En chiffres', desc: 'Statistiques, études et enquêtes, avec leur source et leur contexte.', ic: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', g: 1, n: () => (C.chiffres || []).length },
+  { id: 'agenda', nom: 'Ça branche où ?', desc: 'L’agenda culturel : concerts, expos, projections, rencontres, à Kinshasa, en RDC et en Afrique.', ic: '<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/>', g: 2, n: () => (C.bonsplans || []).filter(b => !b.date || b.date >= todayISO).length },
+  { id: 'tuyaux', nom: 'Les tuyaux', desc: 'Emplois, bourses, formations, appels, concours, subventions, résidences, volontariat.', ic: '<path d="M4 12h6a2 2 0 0 0 2-2V4M12 4v6a2 2 0 0 0 2 2h6M12 20v-4a2 2 0 0 1 2-2h6"/>', g: 2, n: () => (C.tuyaux || []).filter(t => !t.limite || t.limite >= todayISO).length },
+  { id: 'yebela', nom: 'Yebela', desc: 'À découvrir : livres, films, musiques, podcasts, œuvres. Des coups de cœur, pas un catalogue.', ic: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>', g: 2, n: () => (C.yebela || []).length + ((C.semaine || {}).musique?.titre ? 1 : 0) + ((C.semaine || {}).lecture?.titre ? 1 : 0) },
+  { id: 'masano', nom: 'Masano', desc: 'Jouer et apprendre autrement : quiz, devinettes, défis, jeux de mots.', ic: '<rect x="3" y="7" width="18" height="12" rx="4"/><path d="M8 11v4M6 13h4M15 12h.01M17 14h.01"/>', g: 2, n: () => 0 }
+];
+const rubCard = r => `<a class="card rub" href="#r-${r.id}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${r.ic}</svg></span><span><h3 style="font-size:19px">${esc(r.nom)}</h3><span class="small muted" style="display:block;margin-top:4px">${esc(r.desc)}</span></span><span class="n">${r.n() || ''}</span></a>`;
+$('#grp1').innerHTML = RUB.filter(r => r.g === 1).map(rubCard).join('');
+$('#grp2').innerHTML = RUB.filter(r => r.g === 2).map(rubCard).join('');
+const head = r => `<a class="back" href="#explorer">← Explorer</a><h2>${esc(r.nom)}</h2><p class="muted" style="margin-top:6px">${esc(r.desc)}</p>`;
+const R_ = id => RUB.find(r => r.id === id);
+const empty = (t, cta) => `<div class="empty" style="margin-top:16px">${t}${cta ? `<div style="margin-top:12px">${cta}</div>` : ''}</div>`;
+
+// Mis en avant
+const feats = [...(C.articles || []).filter(a => a.une).map((a, i) => ({ t: a.titre, r: 'reflexion', s: a.resume })), ...(C.paroles || []).filter(a => a.une).map(a => ({ t: a.titre, r: 'parole', s: a.auteur }))];
+$('#featured').innerHTML = feats.map(f => `<a class="card feat" href="#r-${f.r}" style="text-decoration:none"><p class="kicker" style="color:var(--ink)">À la une · ${esc(R_(f.r).nom)}</p><h3 style="margin-top:6px">${esc(f.t)}</h3>${f.s ? `<p class="small" style="margin-top:6px">${esc(f.s)}</p>` : ''}</a>`).join('');
+
+// 1. Ça mérite réflexion
+const longItem = (it, hash, meta) => `<details class="card"><summary><p class="kicker">${meta}</p><h3 style="margin-top:6px">${esc(it.titre)}</h3>${it.resume || it.presentation ? `<p class="muted small" style="margin-top:6px">${esc(it.resume || it.presentation)}</p>` : ''}<p class="small" style="margin-top:8px;color:var(--clay);font-weight:700">Lire →</p></summary><div class="art-body">${paras(it.texte)}</div>${(it.sources || []).length ? `<p class="src" style="margin-top:12px">Sources : ${it.sources.map(s => s.lien ? `<a href="${esc(s.lien)}" target="_blank" rel="noopener">${esc(s.nom || s.lien)}</a>` : esc(s.nom)).join(' · ')}</p>` : ''}${shareRow(it.titre, hash)}</details>`;
+$('#v-r-reflexion').innerHTML = head(R_('reflexion')) + ((C.articles || []).length ? `<div class="stack" style="margin-top:16px">${C.articles.map(a => longItem(a, 'r-reflexion', `${a.auteur ? esc(a.auteur) + ' · ' : ''}${fDate(a.date)}`)).join('')}</div>`
+  : empty('Les premières réflexions arrivent bientôt. Exemples de questions à venir : pourquoi avons-nous tant de mal à changer d’avis ? Pourquoi avons-nous peur de décevoir les autres ?', '<a class="btn ghost sm" href="#parler-echanger">Proposer une question</a>'));
+// 2. La parole à…
+$('#v-r-parole').innerHTML = head(R_('parole')) + ((C.paroles || []).length ? `<div class="stack" style="margin-top:16px">${C.paroles.map(a => longItem(a, 'r-parole', `${esc(a.auteur)}${a.date ? ' · ' + fDate(a.date) : ''}`)).join('')}</div>` : empty('Cet espace accueillera bientôt d’autres voix.'))
+  + `<div class="card" style="margin-top:12px"><h3>Proposer une contribution</h3><p class="muted small" style="margin-top:6px">Tu as un regard, une analyse ou une expérience à partager ? Écris à Ange. Chaque contribution est relue avant publication.</p><a class="btn sm" style="margin-top:12px" href="mailto:${EMAIL}?subject=${encodeURIComponent('Proposition de contribution — La parole à…')}">Écrire à Ange</a><p class="small muted" style="margin-top:6px">${EMAIL}</p></div>`;
+// 3. Bon à savoir
+const TX = C.textes || [];
+const txPays = ['Tous', ...new Set(TX.map(t => t.pays))];
+let txSel = 'Tous';
+const renderBon = () => {
+  $('#v-r-bonasavoir').innerHTML = head(R_('bonasavoir'))
+    + (jShow ? `<div class="card today" style="margin-top:16px">${dayCard(jShow, jToday ? 'Aujourd’hui' : 'Prochaine journée')}</div>` : '')
+    + `<h3 style="margin-top:24px">Lois, politiques et plans</h3><div class="chips" style="margin-top:10px" data-f="tx">${txPays.map(p => `<button class="chip" data-p="${esc(p)}" aria-pressed="${p === txSel}">${esc(p)}</button>`).join('')}</div>`
+    + `<div class="stack" style="margin-top:12px">${TX.filter(t => txSel === 'Tous' || t.pays === txSel).map((t, i) => `<article class="card"><p><span class="tag">${esc(t.pays)}</span><span class="tag">${esc(t.type)}${t.annee ? ' · ' + esc(t.annee) : ''}</span></p><h3 style="font-size:18px;margin-top:8px">${esc(t.titre)}</h3><p class="muted small" style="margin-top:6px">${esc(nb(t.texte))}</p>${t.lien ? `<p class="src" style="margin-top:8px"><a href="${esc(t.lien)}" target="_blank" rel="noopener">Voir la source ↗</a></p>` : ''}${shareRow(t.titre, 'r-bonasavoir')}</article>`).join('')}</div>`
+    + `<h3 style="margin-top:24px">Calendrier des journées</h3><div class="card cal" style="margin-top:12px">${J.map(j => { const l = lbl(j.date); return `<div class="r${j.date === todayMD ? ' now' : ''}"><b>${l.d} ${l.m}</b><div><p>${esc(j.nom)}</p></div></div>`; }).join('')}</div>`;
+};
+renderBon();
+$('#v-r-bonasavoir').addEventListener('click', e => { const b = e.target.closest('[data-f=tx] .chip'); if (!b) return; txSel = b.dataset.p; renderBon(); });
+// 4. En chiffres
+const CH = C.chiffres || [];
+const chPays = ['Tous', ...new Set(CH.map(c => c.pays))];
+let chSel = 'Tous';
+const renderCh = () => {
+  $('#v-r-chiffres').innerHTML = head(R_('chiffres')) + `<div class="chips" style="margin-top:16px" data-f="ch">${chPays.map(p => `<button class="chip" data-p="${esc(p)}" aria-pressed="${p === chSel}">${esc(p)}</button>`).join('')}</div>`
+    + `<div class="stack" style="margin-top:12px">${CH.filter(c => chSel === 'Tous' || c.pays === chSel).map(c => `<article class="card stat"><p class="kicker">${esc(c.pays)}</p><p class="v">${esc(c.valeur)}</p><p style="margin-top:6px">${esc(nb(c.texte))}</p>${c.source ? `<p class="src" style="margin-top:8px">Source : ${c.lien ? `<a href="${esc(c.lien)}" target="_blank" rel="noopener">${esc(c.source)} ↗</a>` : esc(c.source)}</p>` : ''}${shareRow(c.valeur + ' — ' + c.texte.slice(0, 60) + '…', 'r-chiffres')}</article>`).join('')}</div>`;
+};
+renderCh();
+$('#v-r-chiffres').addEventListener('click', e => { const b = e.target.closest('[data-f=ch] .chip'); if (!b) return; chSel = b.dataset.p; renderCh(); });
+// 5. Ça branche où ?
+const EV = (C.bonsplans || []).filter(b => !b.date || b.date >= todayISO).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+const evVilles = ['Partout', ...new Set(EV.map(e => e.ville).filter(Boolean))];
+let evSel = 'Partout';
+const renderEv = () => {
+  $('#v-r-agenda').innerHTML = head(R_('agenda')) + (EV.length ? `<div class="chips" style="margin-top:16px" data-f="ev">${evVilles.map(p => `<button class="chip" data-p="${esc(p)}" aria-pressed="${p === evSel}">${esc(p)}</button>`).join('')}</div><div class="stack" style="margin-top:12px">${EV.filter(e => evSel === 'Partout' || e.ville === evSel).map(e => `<article class="card"><p class="kicker">${e.date ? fDate(e.date) : ''}${e.heure ? ' · ' + esc(e.heure) : ''}</p><h3 style="margin-top:6px;font-size:19px">${esc(e.titre)}</h3><p style="margin-top:6px">${e.type ? `<span class="tag">${esc(e.type)}</span>` : ''}${e.ville ? `<span class="tag">${esc(e.ville)}</span>` : ''}${e.prix ? `<span class="tag">${esc(e.prix)}</span>` : ''}</p>${e.lieu ? `<p class="small muted" style="margin-top:6px">📍 ${esc(e.lieu)}</p>` : ''}${e.texte ? `<p class="small" style="margin-top:6px">${esc(e.texte)}</p>` : ''}${e.lien ? `<a class="btn ghost sm" style="margin-top:10px" href="${esc(e.lien)}" target="_blank" rel="noopener">Infos et inscription</a>` : ''}${shareRow(e.titre, 'r-agenda')}</article>`).join('')}</div>`
+    : empty('L’agenda se remplit bientôt : concerts, expos, projections, rencontres à Kinshasa, Lubumbashi, Goma, Kisangani et ailleurs en Afrique. Inscris-toi à la newsletter pour ne rien rater.'));
+};
+renderEv();
+$('#v-r-agenda').addEventListener('click', e => { const b = e.target.closest('[data-f=ev] .chip'); if (!b) return; evSel = b.dataset.p; renderEv(); });
+// 6. Les tuyaux
+const TU = C.tuyaux || [];
+const tuOpen = TU.filter(t => !t.limite || t.limite >= todayISO).sort((a, b) => (a.limite || '9').localeCompare(b.limite || '9'));
+const tuOld = TU.filter(t => t.limite && t.limite < todayISO);
+const tuPays = ['Tous', ...new Set(tuOpen.map(t => t.pays).filter(Boolean))];
+let tuSel = 'Tous';
+const tuCard = (t, old) => `<article class="card${old ? ' expired' : ''}"><p><span class="tag">${esc(t.type || 'Opportunité')}</span>${t.pays ? `<span class="tag">${esc(t.pays)}</span>` : ''}${old ? '<span class="tag">Expirée</span>' : ''}</p><h3 style="margin-top:8px;font-size:19px">${esc(t.titre)}</h3>${t.organisme ? `<p class="small muted" style="margin-top:4px">${esc(t.organisme)}</p>` : ''}${t.public ? `<p class="small" style="margin-top:6px"><strong>Pour qui :</strong> ${esc(t.public)}</p>` : ''}${t.criteres ? `<p class="small" style="margin-top:4px"><strong>Critères :</strong> ${esc(t.criteres)}</p>` : ''}${t.limite ? `<p class="small" style="margin-top:4px;color:var(--clay)"><strong>Date limite :</strong> ${fDate(t.limite)}</p>` : ''}${t.lien && !old ? `<a class="btn ghost sm" style="margin-top:10px" href="${esc(t.lien)}" target="_blank" rel="noopener">Lien officiel</a>` : ''}${old ? '' : shareRow(t.titre, 'r-tuyaux')}</article>`;
+const renderTu = () => {
+  $('#v-r-tuyaux').innerHTML = head(R_('tuyaux')) + (tuOpen.length ? `<div class="chips" style="margin-top:16px" data-f="tu">${tuPays.map(p => `<button class="chip" data-p="${esc(p)}" aria-pressed="${p === tuSel}">${esc(p)}</button>`).join('')}</div><div class="stack" style="margin-top:12px">${tuOpen.filter(t => tuSel === 'Tous' || t.pays === tuSel).map(t => tuCard(t)).join('')}</div>`
+    : empty('Les bons tuyaux arrivent bientôt. Tu en as un à faire circuler ?', `<a class="btn ghost sm" href="mailto:${EMAIL}?subject=${encodeURIComponent('Un tuyau pour Moi, psy ?')}">Le partager avec Ange</a>`))
+    + (tuOld.length ? `<details style="margin-top:16px"><summary class="kicker">Archives : opportunités expirées (${tuOld.length})</summary><div class="stack" style="margin-top:10px">${tuOld.map(t => tuCard(t, true)).join('')}</div></details>` : '');
+};
+renderTu();
+$('#v-r-tuyaux').addEventListener('click', e => { const b = e.target.closest('[data-f=tu] .chip'); if (!b) return; tuSel = b.dataset.p; renderTu(); });
+// 7. Yebela
 const SEM = C.semaine || {}, L = SEM.lecture || {}, M = SEM.musique || {};
-$('#angeReco').innerHTML = `<p class="kicker">La reco de la semaine</p>
-  ${SEM.occasion ? `<p class="why">${esc(SEM.occasion)}</p>` : ''}
-  <div class="row"><div class="ic">${icoMusic}</div><div>${M.titre
-    ? `<p class="t">${esc(M.titre)}</p><p class="a">${esc(M.artiste || '')}</p>${M.lien ? `<a class="small" style="color:var(--clay)" href="${esc(M.lien)}" target="_blank" rel="noopener">Écouter ↗</a>` : ''}`
-    : '<p class="t">La musique d’Ange</p><p class="a">Bientôt ici.</p>'}</div></div>
-  <div class="row"><div class="ic">${icoBook}</div><div>${L.titre
-    ? `<p class="t">${esc(L.titre)}</p><p class="a">${esc(L.auteur || '')}</p>${L.mot ? `<p class="why" style="margin-top:6px">${esc(L.mot)}</p>` : ''}`
-    : '<p class="t">La lecture d’Ange</p><p class="a">Le livre qui m’accompagne en ce moment. Bientôt ici.</p>'}</div></div>`;
+$('#v-r-yebela').innerHTML = head(R_('yebela')) + `
+  <article class="card reco stack" style="margin-top:16px"><p class="kicker">La reco de la semaine</p>${SEM.occasion ? `<p class="why">${esc(SEM.occasion)}</p>` : ''}
+    <div class="row"><div class="ic">${svg('music', 20)}</div><div>${M.titre ? `<p class="t">${esc(M.titre)}</p><p class="small muted">${esc(M.artiste || '')}</p>${M.lien ? `<a class="small" style="color:var(--clay)" href="${esc(M.lien)}" target="_blank" rel="noopener">Écouter ↗</a>` : ''}` : '<p class="t">La musique d’Ange</p><p class="small muted">Bientôt ici.</p>'}</div></div>
+    <div class="row"><div class="ic">${svg('book', 20)}</div><div>${L.titre ? `<p class="t">${esc(L.titre)}</p><p class="small muted">${esc(L.auteur || '')}</p>${L.mot ? `<p class="why" style="margin-top:6px">${esc(L.mot)}</p>` : ''}` : '<p class="t">La lecture d’Ange</p><p class="small muted">Bientôt ici.</p>'}</div></div>
+  </article>
+  ${(C.yebela || []).length ? `<div class="stack" style="margin-top:12px">${C.yebela.map(y => `<article class="card"><p><span class="tag">${esc(y.type)}</span></p><h3 style="margin-top:8px;font-size:19px">${esc(y.titre)}</h3>${y.auteur ? `<p class="small muted">${esc(y.auteur)}</p>` : ''}<p class="why" style="margin-top:8px">${esc(y.note)}</p>${y.lien ? `<a class="small" style="color:var(--clay)" href="${esc(y.lien)}" target="_blank" rel="noopener">Découvrir ↗</a>` : ''}${shareRow(y.titre, 'r-yebela')}</article>`).join('')}</div>` : ''}
+  <form class="card stack" id="readForm" style="margin-top:12px">
+    <div><p class="kicker">À toi</p><h3 style="margin-top:4px">Partage ta lecture</h3></div>
+    <div class="two">
+      <div><label for="rTitre">Livre</label><input type="text" id="rTitre" maxlength="80" required placeholder="Titre du livre"></div>
+      <div><label for="rAuteur">Auteur ou autrice</label><input type="text" id="rAuteur" maxlength="60" placeholder="Nom"></div>
+    </div>
+    <div><label for="rWhy">Ce qu’il t’a apporté (facultatif)</label><textarea id="rWhy" maxlength="400" style="min-height:96px" placeholder="Il m’a appris à…"></textarea></div>
+    <div><label for="rMusique">Ta musique favorite du moment</label><input type="text" id="rMusique" maxlength="80" placeholder="Titre – artiste"></div>
+    <div><label for="rNom">Prénom ou pseudo (facultatif)</label><input type="text" id="rNom" maxlength="40"></div>
+    <button class="btn" type="submit">Partager avec Ange</button>
+    <p class="small muted">Ton application e-mail s’ouvre avec ta lecture déjà écrite. Ange choisit ensuite les découvertes à partager ici.</p>
+  </form>
+  <div class="ok" id="readOk" role="status" style="margin-top:12px">Merci ! Envoie l’e-mail qui vient de s’ouvrir pour que ta lecture arrive jusqu’à Ange.</div>
+  <h3 style="margin-top:28px">Mes lectures partagées</h3><div class="stack" id="reads" style="margin-top:12px"></div>`;
 const renderReads = () => {
   const mine = store.get('mp-lectures', []);
-  $('#reads').innerHTML = mine.length ? mine.map(r => `<article class="card share-item">
-    <p class="t" style="font-family:var(--serif);font-size:18px">${esc(r.titre)}${r.auteur ? ` <span class="muted" style="font-family:var(--sans);font-size:14px">· ${esc(r.auteur)}</span>` : ''}</p>
-    ${r.why ? `<p style="font-family:var(--serif);font-style:italic;color:var(--clay)">${esc(r.why)}</p>` : ''}
-    ${r.musique ? `<p class="small">♪ ${esc(r.musique)}</p>` : ''}
-    <footer>— ${esc(r.nom || 'Anonyme')} · ta lecture</footer></article>`).join('')
-    : '<p class="muted small">Les lectures partagées par la communauté apparaîtront ici. Partage la tienne !</p>';
+  $('#reads').innerHTML = mine.length ? mine.map(r => `<article class="card"><p class="reco"><span class="t">${esc(r.titre)}</span>${r.auteur ? ` <span class="small muted">· ${esc(r.auteur)}</span>` : ''}</p>${r.why ? `<p class="why" style="margin-top:6px">${esc(r.why)}</p>` : ''}${r.musique ? `<p class="small" style="margin-top:6px">♪ ${esc(r.musique)}</p>` : ''}</article>`).join('') : '<p class="small muted">Les lectures que tu partages apparaîtront ici, sur ton téléphone.</p>';
 };
 renderReads();
 $('#readForm').addEventListener('submit', e => {
   e.preventDefault();
   const r = { titre: $('#rTitre').value.trim(), auteur: $('#rAuteur').value.trim(), why: $('#rWhy').value.trim(), musique: $('#rMusique').value.trim(), nom: $('#rNom').value.trim() };
   if (!r.titre) return;
-  const mine = store.get('mp-lectures', []); mine.unshift(r); store.set('mp-lectures', mine);
-  renderReads();
-  $('#readOk').classList.add('show');
-  $('#readForm').reset();
+  const mine = store.get('mp-lectures', []); mine.unshift(r); store.set('mp-lectures', mine); renderReads();
+  $('#readOk').classList.add('show'); e.target.reset();
   mail('Ma lecture pour « Moi, psy ? »', `Bonjour Ange,\n\nVoici ma lecture à partager :\n\nLivre : ${r.titre}\nAuteur ou autrice : ${r.auteur || '—'}\nCe qu’il m’a apporté : ${r.why || '—'}\nMa musique favorite : ${r.musique || '—'}\nSignature : ${r.nom || 'Anonyme'}`);
 });
-
-// Lettres
-const samples = [
-  { t: 'Cette année, j’ai appris à dire non sans m’excuser trois fois. C’est petit, mais pour moi c’est une victoire.', s: 'Quelqu’un qui respire mieux' },
-  { t: 'Je souris au travail et je pleure dans le taxi. J’écris ici parce que je n’ai encore trouvé les mots pour personne.', s: '' },
-  { t: 'Ma mère dit que la fatigue, c’est dans la tête. Peut-être. Mais la tête, elle aussi, a besoin de dormir.', s: 'Une fille de Lemba' }
-];
-const renderLetters = () => {
-  const mine = store.get('mp-lettres', []);
-  const all = mine.map(l => ({ ...l, mine: true })).concat(samples);
-  $('#letters').innerHTML = all.map(l => `<article class="card letter"><p>${esc(l.t)}</p><footer>${l.s ? '— ' + esc(l.s) : '— Anonyme'}${l.mine ? ' · ta lettre' : ''}</footer></article>`).join('');
-};
-renderLetters();
-$('#lt').addEventListener('input', e => { $('#cnt').textContent = e.target.value.length; });
-$('#letterForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const t = $('#lt').value.trim();
-  if (!t) return;
-  const mine = store.get('mp-lettres', []);
-  mine.unshift({ t, s: $('#sig').value.trim(), d: Date.now() });
-  store.set('mp-lettres', mine);
-  $('#lt').value = ''; $('#sig').value = ''; $('#cnt').textContent = '0';
-  $('#letterOk').classList.add('show');
-  renderLetters();
-});
-
-// Météo intérieure
-const ico = {
-  orage: '<path d="M7 15a4 4 0 0 1-.5-8A6 6 0 0 1 18 6a4.5 4.5 0 0 1 0 9"/><path d="m12 13-2 4h4l-2 4"/>',
-  pluie: '<path d="M7 14a4 4 0 0 1-.5-8A6 6 0 0 1 18 5a4.5 4.5 0 0 1 0 9z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/>',
-  nuage: '<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"/>',
-  eclaircie: '<circle cx="9" cy="8" r="3"/><path d="M9 2v1.5M3 8h1.5M4.8 3.8l1 1M13.2 3.8l-1 1"/><path d="M9 19a3.5 3.5 0 0 1-.4-7A5 5 0 0 1 18 12a3.5 3.5 0 0 1 0 7z"/>',
-  soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'
-};
-const moods = [
-  { k: 'orage', n: 'Orage', m: 'Journée lourde. Tu n’as pas à aller bien tout le temps. Sois doux·ce avec toi.' },
-  { k: 'pluie', n: 'Pluie', m: 'Il pleut dedans. Un verre d’eau, une pause, une personne à qui parler ?' },
-  { k: 'nuage', n: 'Nuageux', m: 'Ni bien ni mal. C’est une météo valable aussi.' },
-  { k: 'eclaircie', n: 'Éclaircie', m: 'Une éclaircie, ça se savoure. Qu’est-ce qui l’a fait venir ?' },
-  { k: 'soleil', n: 'Soleil', m: 'Belle journée ! Note ce qui t’a fait du bien, pour les jours de pluie.' }
-];
-const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ico[k]}</svg>`;
-const dayKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-const renderMoods = () => {
-  const log = store.get('mp-meteo', {});
-  const today = log[dayKey(new Date())];
-  $('#moods').innerHTML = moods.map(m => `<button class="mood" data-k="${m.k}" aria-pressed="${today === m.k}">${svg(m.k)}${m.n}</button>`).join('');
-  const cur = moods.find(m => m.k === today);
-  $('#moodMsg').textContent = cur ? cur.m : 'Choisis la météo qui te ressemble aujourd’hui.';
-  const jours = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
-  let html = '';
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(); d.setDate(d.getDate() - i);
-    const k = log[dayKey(d)];
-    html += `<div class="${i ? '' : 'today'}"><div class="dot">${k ? svg(k) : '·'}</div>${i ? jours[d.getDay()] : 'Auj.'}</div>`;
-  }
-  $('#week').innerHTML = html;
-};
-renderMoods();
-$('#moods').addEventListener('click', e => {
-  const b = e.target.closest('.mood'); if (!b) return;
-  const log = store.get('mp-meteo', {});
-  log[dayKey(new Date())] = b.dataset.k;
-  store.set('mp-meteo', log);
-  renderMoods();
-});
-
-// Idées reçues
-const myths = [
+// 8. Masano : « Idée reçue ou pas ? »
+const QUIZ = [
   { q: 'Aller voir un psy, c’est pour les fous.', a: 'On consulte pour un deuil, du stress, une rupture, ou simplement pour mieux se comprendre. Prendre soin de sa tête, c’est comme prendre soin de son corps.' },
   { q: 'Parler de ses problèmes, c’est être faible.', a: 'Mettre des mots sur ce qu’on vit demande du courage. C’est souvent le premier pas pour aller mieux.' },
   { q: 'La santé mentale, ce n’est pas pour nous.', a: 'Le stress, la fatigue et la tristesse n’ont pas de frontières. Chaque culture a ses mots pour en parler ; l’important, c’est de pouvoir le faire.' },
   { q: 'Il suffit d’avoir du mental.', a: 'La volonté aide, mais elle ne remplace ni le repos, ni le soutien des proches, ni parfois l’aide d’un ou d’une professionnelle.' },
   { q: 'Se reposer, c’est de la paresse.', a: 'Le repos fait partie du travail. Sans pause, le corps et la tête finissent par l’imposer. On en parle dans l’épisode 1 de la saison 2.' }
 ];
-$('#myths').innerHTML = myths.map((m, i) => `<button class="myth" aria-expanded="false" aria-controls="m${i}"><q>${esc(m.q)}</q><span class="hint">Idée reçue · toucher pour lire</span><p class="ans" id="m${i}">${esc(m.a)}</p></button>`).join('');
-$('#myths').addEventListener('click', e => {
-  const b = e.target.closest('.myth'); if (!b) return;
-  const open = b.getAttribute('aria-expanded') === 'true';
-  b.setAttribute('aria-expanded', String(!open));
-  b.querySelector('.hint').textContent = open ? 'Idée reçue · toucher pour lire' : 'Ce qu’on en dit';
+let qi = 0, qs = 0;
+const renderQuiz = () => {
+  const box = $('#quiz');
+  if (qi >= QUIZ.length) {
+    box.innerHTML = `<p class="kicker">Résultat</p><p class="score" style="margin-top:8px">${qs} / ${QUIZ.length}</p><p style="margin-top:8px">${qs === QUIZ.length ? 'Bravo ! Tu as démonté toutes les idées reçues.' : 'Toutes ces phrases étaient des idées reçues. Maintenant, tu sais pourquoi !'}</p><button class="btn" id="qAgain" style="margin-top:14px">Recommencer</button>${shareRow('J’ai joué à « Idée reçue ou pas ? » sur Moi, psy ?', 'r-masano')}`;
+    return;
+  }
+  const x = QUIZ[qi];
+  box.innerHTML = `<p class="kicker">Question ${qi + 1} / ${QUIZ.length}</p><p style="font-family:var(--serif);font-size:22px;line-height:1.3;margin-top:10px">« ${esc(nb(x.q))} »</p><div class="opt" style="margin-top:14px"><button class="btn ghost" data-r="vrai">C’est vrai</button><button class="btn ghost" data-r="faux">Idée reçue</button></div><div class="fb" id="fb"></div>`;
+};
+$('#v-r-masano').innerHTML = head(R_('masano')) + `<article class="card quiz" style="margin-top:16px"><h3>Idée reçue ou pas ?</h3><p class="small muted" style="margin-top:4px">Lis la phrase, puis choisis.</p><div id="quiz" style="margin-top:14px"></div></article>` + `<div class="card soon" style="margin-top:12px"><p class="kicker">Bientôt</p><p style="margin-top:6px">Devinettes, mots croisés et petits défis.</p></div>`;
+renderQuiz();
+$('#v-r-masano').addEventListener('click', e => {
+  if (e.target.id === 'qAgain') { qi = 0; qs = 0; renderQuiz(); return; }
+  const b = e.target.closest('.opt button'); if (!b || $('#fb').classList.contains('show')) return;
+  const good = b.dataset.r === 'faux'; if (good) qs++;
+  $$('.opt button').forEach(x => x.setAttribute('aria-disabled', 'true'));
+  $('#fb').innerHTML = `<p class="${good ? 'qok' : 'qno'}" style="font-weight:700">${good ? 'Bien vu, c’est une idée reçue.' : 'Eh non, c’est une idée reçue !'}</p><p style="margin-top:6px">${esc(nb(QUIZ[qi].a))}</p><button class="btn" id="qNext" style="margin-top:12px">${qi + 1 < QUIZ.length ? 'Question suivante' : 'Voir mon résultat'}</button>`;
+  $('#fb').classList.add('show');
+});
+document.addEventListener('click', e => { if (e.target.id === 'qNext') { qi++; renderQuiz(); } });
+
+// Recherche
+const IDX = [
+  ...(C.articles || []).map(a => ({ r: 'reflexion', t: a.titre, s: (a.resume || '') + ' ' + (a.texte || '') })),
+  ...(C.paroles || []).map(a => ({ r: 'parole', t: a.titre, s: (a.auteur || '') + ' ' + (a.texte || '') })),
+  ...TX.map(t => ({ r: 'bonasavoir', t: t.titre, s: t.texte + ' ' + t.pays })),
+  ...J.map(j => ({ r: 'bonasavoir', t: j.nom, s: j.texte || '' })),
+  ...CH.map(c => ({ r: 'chiffres', t: c.valeur + ' · ' + c.pays, s: c.texte })),
+  ...EV.map(e => ({ r: 'agenda', t: e.titre, s: (e.ville || '') + ' ' + (e.texte || '') })),
+  ...tuOpen.map(t => ({ r: 'tuyaux', t: t.titre, s: (t.organisme || '') + ' ' + (t.pays || '') })),
+  ...(C.yebela || []).map(y => ({ r: 'yebela', t: y.titre, s: (y.auteur || '') + ' ' + (y.note || '') })),
+  ...QUIZ.map(q => ({ r: 'masano', t: q.q, s: q.a }))
+];
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+$('#q').addEventListener('input', e => {
+  const q = norm(e.target.value.trim()); const box = $('#hits');
+  if (q.length < 2) { box.style.display = 'none'; return; }
+  const res = IDX.filter(x => norm(x.t + ' ' + x.s).includes(q)).slice(0, 12);
+  box.style.display = '';
+  box.innerHTML = res.length ? res.map(x => `<a class="hit" href="#r-${x.r}"><span class="kicker">${esc(R_(x.r).nom)}</span><br>${esc(x.t)}</a>`).join('') : '<p class="small muted">Rien trouvé pour l’instant.</p>';
 });
 
-// Infos : journées, chiffres, lois, bons plans
-const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-const now = new Date();
-const md = d => String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const J = (C.journees || []).slice().sort((a, b) => a.date.localeCompare(b.date));
-const todayMD = md(now);
-const jToday = J.find(j => j.date === todayMD);
-const jNext = J.find(j => j.date > todayMD) || J[0];
-const lbl = date => { const [m, d] = date.split('-').map(Number); return { d, m: MOIS[m - 1] }; };
-const dayCard = (j, prefix) => { const l = lbl(j.date); return `<div class="d"><div><b>${l.d}</b><span>${l.m}</span></div></div><div><p class="kicker">${prefix}</p><h3 style="margin-top:2px;font-size:18px">${esc(j.nom)}</h3>${j.texte ? `<p class="small muted" style="margin-top:2px">${esc(j.texte)}</p>` : ''}</div>`; };
-const jShow = jToday || jNext;
-if (jShow) {
-  const html = dayCard(jShow, jToday ? 'Aujourd’hui' : 'Prochaine journée');
-  $('#todayCard').innerHTML = html;
-  $('#infoToday').innerHTML = `<div class="card today">${html}</div>`;
-} else { $('#todayCard').remove(); }
-$('#cal').innerHTML = J.map(j => { const l = lbl(j.date); return `<div class="r${j.date === todayMD ? ' now' : ''}"><b>${l.d} ${l.m}</b><div><p>${esc(j.nom)}</p></div></div>`; }).join('');
+// ---------- Foliécriture ----------
+const FO = C.foliecriture || [];
+$('#folie').innerHTML = FO.length ? FO.map((t, i) => `<article class="poem" id="folie-${i}"><h3>${esc(t.titre)}</h3>${t.date ? `<p class="d">${fDate(t.date)}</p>` : ''}<div class="body">${paras(t.texte)}</div>${shareRow(t.titre, 'foliecriture')}</article>`).join('')
+  : '<div class="poem"><p class="why" style="font-size:20px">Les premiers textes arrivent bientôt.</p><p class="small muted" style="margin-top:8px">Un espace libre, intime, sans leçon à tirer.</p></div>';
 
-const CH = C.chiffres || [];
-const pays = ['Tous', ...new Set(CH.map(c => c.pays))];
-let paysSel = 'Tous';
-const renderStats = () => {
-  $('#paysChips').innerHTML = pays.map(p => `<button class="chip" data-p="${esc(p)}" aria-pressed="${p === paysSel}">${esc(p)}</button>`).join('');
-  $('#stats').innerHTML = CH.filter(c => paysSel === 'Tous' || c.pays === paysSel).map(c => `<article class="card stat"><p class="kicker">${esc(c.pays)}</p><p class="v">${esc(c.valeur)}</p><p>${esc(c.texte)}</p>${c.source ? `<p class="src">Source : ${c.lien ? `<a href="${esc(c.lien)}" target="_blank" rel="noopener">${esc(c.source)} ↗</a>` : esc(c.source)}</p>` : ''}</article>`).join('') || '<p class="muted small">Aucun chiffre pour l’instant.</p>';
-};
-renderStats();
-$('#paysChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; paysSel = b.dataset.p; renderStats(); });
+// ---------- Besoin d’en parler ? ----------
+$('#structs').innerHTML = (C.structures || []).map(s => `<div class="struct"><p style="font-weight:700">${esc(s.nom)}</p><p class="small" style="color:var(--clay)">${esc(s.ville)}</p><p class="small muted" style="margin-top:2px">${esc(s.texte)}</p>${s.lien ? `<a class="small" style="color:var(--mute)" href="${esc(s.lien)}" target="_blank" rel="noopener">Source ↗</a>` : ''}</div>`).join('');
+$('#exType').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $$('#exType .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); });
+$('#exDispo').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); });
+$('#parler-echanger').addEventListener('submit', e => {
+  e.preventDefault();
+  const type = $('#exType [aria-pressed=true]').dataset.v;
+  const dispo = $$('#exDispo [aria-pressed=true]').map(b => b.textContent).join(', ') || '—';
+  mail(`« Moi, psy ? » : ${type}`, `Bonjour Ange,\n\n${type}\n\n${$('#exMsg').value.trim()}\n\nPrénom ou pseudo : ${$('#exNom').value.trim() || '—'}\nContact : ${$('#exContact').value.trim()}\nDisponibilités : ${dispo}\n\nJ’accepte que ces coordonnées servent uniquement à me recontacter à ce sujet.`);
+  $('#echOk').classList.add('show');
+});
 
-$('#laws').innerHTML = (C.textes || []).map(t => `<article class="card law"><p><span class="tag">${esc(t.pays)}</span><span class="tag">${esc(t.type)}${t.annee ? ' · ' + esc(t.annee) : ''}</span></p><h3 style="font-size:18px">${esc(t.titre)}</h3><p class="muted small">${esc(t.texte)}</p>${t.lien ? `<p class="src"><a href="${esc(t.lien)}" target="_blank" rel="noopener">Voir la source ↗</a></p>` : ''}</article>`).join('') || '<p class="muted small">Bientôt ici.</p>';
+// ---------- Récit d’Ange ----------
+const RC = C.recit || {};
+$$('[data-recit]').forEach(el => { const t = RC[el.dataset.recit]; el.innerHTML = t ? paras(t) : '<p class="pending">Le récit d’Ange arrive bientôt.</p>'; });
+$$('[data-recit-inline]').forEach(el => { const t = RC[el.dataset.recitInline]; if (t) el.textContent = nb(t); else el.remove(); });
 
-const BP = (C.bonsplans || []).filter(b => !b.date || b.date >= now.getFullYear() + '-' + todayMD);
-$('#plans').innerHTML = BP.length ? BP.map(b => `<article class="card law"><p class="kicker">${b.date ? esc(new Date(b.date + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })) : ''}${b.lieu ? ' · ' + esc(b.lieu) : ''}</p><h3 style="font-size:18px">${esc(b.titre)}</h3>${b.texte ? `<p class="muted small">${esc(b.texte)}</p>` : ''}${b.lien ? `<a class="btn ghost" style="justify-self:start" href="${esc(b.lien)}" target="_blank" rel="noopener">En savoir plus</a>` : ''}</article>`).join('')
-  : '<div class="card"><p class="muted small">Les sorties, ateliers et rendez-vous recommandés par Ange apparaîtront ici. Inscris-toi à la newsletter pour ne rien rater.</p></div>';
-
-// Navigation par onglets (#hash)
-const views = ['accueil', 'episodes', 'lettres', 'lectures', 'infos', 'humeur', 'idees', 'apropos'];
+// ---------- Navigation ----------
+const ALIAS = { apropos: 'ange', lettres: 'mukanda', humeur: 'meteo', infos: 'explorer', lectures: 'r-yebela', idees: 'r-masano' };
+const TABOF = id => id.startsWith('r-') ? 'explorer' : id;
 const route = () => {
-  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'accueil';
-  views.forEach(id => $('#v-' + id).classList.toggle('on', id === v));
-  document.querySelectorAll('.tabs a').forEach(a => { if (a.hash !== '#' + v) a.removeAttribute('aria-current'); else a.setAttribute('aria-current', 'page'); });
-  window.scrollTo(0, 0);
+  let h = location.hash.slice(1);
+  if (ALIAS[h]) { h = ALIAS[h]; history.replaceState(null, '', '#' + h); }
+  let anchor = null;
+  if (h.startsWith('parler-')) { anchor = h; h = 'parler'; }
+  const v = document.getElementById('v-' + h) ? h : 'accueil';
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $$('.tabs a').forEach(a => { if (a.dataset.tab === TABOF(v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#menuSheet').classList.remove('show');
+  if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); else window.scrollTo(0, 0);
 };
 addEventListener('hashchange', route);
 route();
-$('#infoBtn').addEventListener('click', () => { location.hash = 'apropos'; });
+$('#menuBtn').addEventListener('click', () => $('#menuSheet').classList.add('show'));
+$('#menuClose').addEventListener('click', () => $('#menuSheet').classList.remove('show'));
+$('#menuSheet').addEventListener('click', e => { if (e.target.id === 'menuSheet') $('#menuSheet').classList.remove('show'); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { $('#menuSheet').classList.remove('show'); $('#iosSheet').classList.remove('show'); } });
 
-// Installation sur l’écran d’accueil
+// ---------- Installation ----------
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
 let deferred = null;
@@ -613,8 +927,6 @@ $('#installBtn').addEventListener('click', async () => {
 });
 $('#iosClose').addEventListener('click', () => $('#iosSheet').classList.remove('show'));
 $('#iosSheet').addEventListener('click', e => { if (e.target.id === 'iosSheet') $('#iosSheet').classList.remove('show'); });
-
-// Mode hors ligne
 try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {}); } catch(e){}
 }
 </script>
