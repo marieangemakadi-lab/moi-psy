@@ -2,24 +2,28 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Moi, psy ?</title>
-<meta name="claude:search" content="Web app mobile du podcast Moi, psy ?, installable sur l’écran d’accueil. On y écoute les épisodes, écrit une lettre anonyme (Mukanda), choisit sa Météo ya motema inspirée du quotidien kinois, explore huit rubriques éditoriales, lit Foliécriture et découvre l’histoire d’Ange Makadi. Fond vert forêt, terracotta et crème, titres en serif.">
-<meta name="description" content="Moi, psy ? — le podcast de la psychologie du quotidien, présenté par Ange Makadi. Mukanda, Météo ya motema, Explorer, Foliécriture.">
+<title>Moi, psy ?</title>
+<meta name="claude:search" content="Web app mobile du podcast Moi, psy ?, installable sur l’écran d’accueil. On y écoute les épisodes, écrit une lettre anonyme (Mukanda), choisit sa Météo ya motema inspirée du quotidien kinois, explore huit rubriques éditoriales, lit Foliécriture, découvre l’histoire d’Ange Makadi et la charte du site. Fond vert forêt, terracotta et crème, titres en serif.">
+<meta name="description" content="Moi, psy ? — le podcast de la psychologie du quotidien, présenté par Ange Makadi. Mukanda, Météo ya motema, Explorer, Foliécriture.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f4a3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Moi, psy ?">
-<meta property="og:title" content="Moi, psy ?">
+<meta name="apple-mobile-web-app-title" content="Moi, psy ?">
+<meta property="og:title" content="Moi, psy ?">
 <meta property="og:description" content="Le podcast de la psychologie du quotidien, présenté par Ange Makadi.">
-<meta property="og:image" content="icon-512.png">
+<meta property="og:image" content="https://www.moipsy.org/icon-512.png">
+<meta property="og:url" content="https://www.moipsy.org/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://www.moipsy.org/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 /* VOICE: chaleureux, calme, sans jugement — un espace d’écoute, pas de soin
-   IDEA: la charte « Moi, psy ? » : vert forêt, terracotta, crème, sable
+   IDEA: la charte « Moi, psy ? » : vert forêt, terracotta, crème, sable
    PICTURE: le logo d’Ange (femme au casque devant le soleil terracotta)
    COLOUR and TYPE: vert (fond), crème (texte), terracotta (accent), sable ; Fraunces + Karla
    LAYOUT: app mobile, onglets en bas, une colonne de 560px max */
@@ -76,7 +80,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <div class="app">
 
 <header class="head">
-  <a class="logo" href="#accueil">Moi, psy ?</a>
+  <a class="logo" href="#accueil">Moi, psy ?</a>
   <button class="iconbtn" id="menuBtn" aria-label="Ouvrir le menu" aria-haspopup="dialog">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
@@ -105,9 +109,9 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 </style>
 <section class="view" id="v-accueil">
   <div class="hero">
-    <img class="illu" src="logo-illu.png" alt="Illustration « Moi, psy ? » : une femme avec un casque et un micro devant un soleil terracotta" width="420" height="440">
+    <img class="illu" src="logo-illu.png" alt="Illustration « Moi, psy ? » : une femme avec un casque et un micro devant un soleil terracotta" width="420" height="440">
     <p class="greet" id="greet">Mbote,</p>
-    <h1>Moi, psy ?</h1>
+    <h1>Moi, psy ?</h1>
     <p class="lead">Un podcast qui explore la psychologie du quotidien, les émotions et <em style="font-family:var(--serif);color:var(--clay)">les petites (grandes) victoires.</em></p>
   </div>
 
@@ -119,7 +123,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
     </a>
     <a class="card" href="#ange" style="text-decoration:none;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center">
       <img src="ange-portrait.jpg" alt="" width="96" height="120" style="width:96px;height:120px;object-fit:cover;object-position:50% 25%;border-radius:16px">
-      <div><h3>Coucou, moi c’est Makadi !</h3><p class="small muted" style="margin-top:6px">Derrière « Moi, psy ? », il y a une personne curieuse, émotive, parfois indécise, qui aime comprendre les autres et qui a longtemps essayé de mieux se comprendre elle-même. La psychologie est entrée dans ma vie bien avant que je sache qu’elle deviendrait une passion.</p><p class="small" style="margin-top:8px;color:var(--clay);font-weight:700">Faire connaissance →</p></div>
+      <div><h3>Coucou, moi c’est Makadi !</h3><p class="small muted" style="margin-top:6px">Derrière « Moi, psy ? », il y a une personne curieuse, émotive, parfois indécise, qui aime comprendre les autres et qui a longtemps essayé de mieux se comprendre elle-même. La psychologie est entrée dans ma vie bien avant que je sache qu’elle deviendrait une passion.</p><p class="small" style="margin-top:8px;color:var(--clay);font-weight:700">Faire connaissance →</p></div>
     </a>
     <div class="tiles">
       <a class="tile" href="#mukanda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><h3>Mukanda</h3><p>Écris une lettre anonyme</p></a>
@@ -129,11 +133,12 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
       <a class="tile wide" href="#foliecriture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20c4-1 6-4 8-8l4-6 3 2-4 6c-2 4-5 6-11 6z"/></svg><div><h3>Foliécriture</h3><p>Les mots d’Ange</p></div></a>
       <button class="tile wide install" id="installBtn" style="width:100%">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v8M8.5 11.5 12 15l3.5-3.5"/></svg>
-        <div><h3>Installer l’app</h3><p>Ajoute « Moi, psy ? » à ton écran d’accueil</p></div>
+        <div><h3>Installer l’app</h3><p>Ajoute « Moi, psy ? » à ton écran d’accueil</p></div>
       </button>
     </div>
     <div class="nl-slot"></div>
     <div class="social-slot"></div>
+    <p class="small muted" style="text-align:center"><a href="#charte" style="color:var(--clay)">La charte</a> · <a href="#confidentialite" style="color:var(--clay)">Confidentialité et cookies</a><br>Un espace d’écoute, pas un lieu de soin.</p>
   </div>
 </section>
 
@@ -171,7 +176,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .letter footer{font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:10px}
 </style>
 <section class="view" id="v-mukanda">
-  <p class="kicker">En lingala, mukanda signifie « lettre »</p>
+  <p class="kicker">En lingala, mukanda signifie « lettre »</p>
   <h2 class="mk-title" style="margin-top:6px">Mukanda</h2>
   <p class="mk-sub">Les mots qu’on n’ose pas toujours dire.</p>
   <form class="card stack" id="letterForm" style="margin-top:18px">
@@ -191,7 +196,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
   <h3 style="margin-top:28px">Mes lettres</h3>
   <p class="small muted" style="margin-top:4px">Visibles seulement sur ce téléphone.</p>
   <div class="stack" id="letters" style="margin-top:12px"></div>
-  <p class="small muted" style="margin-top:18px">« Moi, psy ? » est un espace d’écoute, pas un lieu de soin. <a href="#parler" style="color:var(--clay)">Besoin d’en parler ?</a></p>
+  <p class="small muted" style="margin-top:18px">« Moi, psy ? » est un espace d’écoute, pas un lieu de soin. <a href="#parler" style="color:var(--clay)">Besoin d’en parler ?</a></p>
 </section>
 
 <!-- ============ MÉTÉO YA MOTEMA ============ -->
@@ -273,7 +278,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 </style>
 <section class="view" id="v-explorer">
   <h2>Explorer</h2>
-  <p class="muted" style="margin-top:6px">Réfléchir, comprendre, s’informer, découvrir, jouer. Ici, on lit ; le podcast, lui, on l’écoute.</p>
+  <p class="muted" style="margin-top:6px">Réfléchir, comprendre, s’informer, découvrir, jouer. Ici, on lit ; le podcast, lui, on l’écoute. <a href="#charte" style="color:var(--clay)">Comment on travaille</a></p>
   <div style="margin-top:16px"><label for="q" class="sr">Rechercher</label><input type="search" id="q" placeholder="Rechercher un sujet, un chiffre, une loi…" autocomplete="off"></div>
   <div class="card" id="hits" style="margin-top:10px;display:none"></div>
   <div id="featured" class="stack" style="margin-top:16px"></div>
@@ -327,6 +332,146 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
   <div class="stack" id="folie" style="margin-top:22px"></div>
 </section>
 
+<!-- ============ CHARTE ============ -->
+<style>
+.ch h3{font-size:21px;margin-top:26px}
+.ch p,.ch li{margin-top:8px}
+.ch ul{padding-left:20px;margin:6px 0 0}
+.ch .pledge{font-family:var(--serif);font-size:19px;line-height:1.5}
+.hl{background:var(--terra);color:var(--ink);font-weight:700;padding:1px 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pull{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.4;color:var(--clay);border-left:3px solid var(--terra);padding:4px 0 4px 14px;margin-top:14px!important}
+.callout{background:var(--card);border:1px solid var(--clay);border-radius:18px;padding:16px 18px;font-family:var(--serif);font-size:19px;line-height:1.45;margin-top:14px!important}
+</style>
+<section class="view ch" id="v-charte">
+  <p class="kicker">Comment on travaille</p>
+  <h2 style="margin-top:6px">La charte de « Moi, psy ? »</h2>
+  <p class="pledge" style="margin-top:14px">« Moi, psy ? » est un espace pour comprendre, questionner et parler de nos émotions, de nos comportements et de nos vies. Voici les engagements qui guident tout ce que tu lis, écoutes et partages ici.</p>
+
+  <h3>1. Qui parle ?</h3>
+  <p>Je m’appelle Ange Makadi. <mark class="hl">Je ne suis pas psychologue</mark> : je suis journaliste et communicante.</p>
+  <p>Diplômée en journalisme et communication, formée au photojournalisme, j’ai travaillé pour la télévision, la radio, une agence de presse et des médias en ligne. Aujourd’hui, je travaille à Ebuteli, un institut de recherche congolais, où je m’occupe de la communication : stratégie, publications, gestion des sites. J’y suis aussi chercheuse, et je m’intéresse particulièrement aux questions de genre et à la réduction des inégalités entre les femmes et les hommes.</p>
+  <p>Je vis à Kinshasa, je suis une voyageuse et j’aime la photographie. Je ne sépare pas ce que je fais dans la vie de ce que je fais ici : mon métier m’a appris à chercher, vérifier, sourcer et raconter. C’est cette exigence que j’apporte à « Moi, psy ? ».</p>
+  <p>Pour le reste, je suis une personne curieuse qui lit, observe, écrit et partage ce qu’elle apprend.</p>
+  <p class="pull">Je n’ai pas toutes les réponses : je cherche, avec toi.</p>
+  <div class="links" style="margin-top:12px">
+    <a class="btn ghost sm" href="https://smartlink.ausha.co/moi-psy" target="_blank" rel="noopener">Écouter « Moi, psy ? »</a>
+    <a class="btn ghost sm" href="https://www.ebuteli.org/about/people/ange-makadi" target="_blank" rel="noopener">Mon profil sur Ebuteli ↗</a>
+  </div>
+
+  <h3>2. Ce que ce site est… et ce qu’il n’est pas</h3>
+  <ul>
+    <li>C’est un espace d’écoute, de réflexion, de découverte et de vulgarisation.</li>
+    <li>Ce n’est pas un cabinet : aucune consultation, aucun diagnostic, aucun traitement n’est proposé ici.</li>
+    <li>Ce n’est pas un annuaire de psychologues.</li>
+    <li>Rien ici ne remplace l’avis d’un ou d’une professionnelle de santé. Pour trouver de l’aide, va dans <a href="#parler-aide" style="color:var(--clay)">Besoin d’en parler ?</a></li>
+  </ul>
+
+  <h3>3. D’où viennent les informations ?</h3>
+  <ul>
+    <li>Chaque chiffre, loi ou étude est accompagné de sa source : qui le dit, et quand.</li>
+    <li>Les chiffres sur la santé mentale sont souvent des estimations, et ils varient d’une source à l’autre. Je le signale quand c’est le cas.</li>
+    <li>Je distingue toujours ce qui est une information, ce qui est une réflexion personnelle et ce qui est un témoignage.</li>
+    <li>Une erreur ? Écris-moi : je corrige et j’indique la correction.</li>
+  </ul>
+
+  <h3>4. Les sujets sensibles</h3>
+  <p>Certains sujets demandent une attention particulière : la dépression, les violences, les addictions, le suicide. Je les aborde avec prudence, sans détails qui pourraient mettre quelqu’un en danger, sans sensationnalisme, et en indiquant toujours où trouver de l’aide.</p>
+
+  <h3>5. Tes mots sont précieux</h3>
+  <ul>
+    <li><strong>Mukanda</strong> : tes lettres restent anonymes. Aucune lettre n’est publiée sans validation.</li>
+    <li><strong>On dit ça comment ?</strong> : les expressions sont publiées telles que tu les as écrites, avec le sens que tu leur donnes. Je n’invente ni mot, ni expression, ni traduction.</li>
+    <li><strong>Lectures, contributions, propositions</strong> : tout est relu avant publication. Je peux refuser un contenu qui blesse, discrimine ou met quelqu’un en danger.</li>
+    <li>Ici, on ne se moque de personne : ni d’une émotion, ni d’une langue, ni d’une manière de vivre.</li>
+  </ul>
+
+  <h3>6. Tes données personnelles</h3>
+  <ul>
+    <li>Le site ne dépose aucun cookie et ne contient aucune publicité.</li>
+    <li>Ce que tu écris dans Mukanda ou la Météo reste sur ton téléphone.</li>
+    <li>Ce que tu choisis de m’envoyer sert uniquement à te répondre. Jamais revendu, jamais publié sans ton accord.</li>
+  </ul>
+  <p><a class="btn ghost sm" href="#confidentialite">Lire la politique de confidentialité</a></p>
+
+  <h3>7. Le podcast et le site</h3>
+  <p>Le podcast est un espace d’abord oral : des histoires, des conversations, des expériences. Le site est un espace de lecture, de découverte et de participation. Les deux se répondent, sans se répéter.</p>
+
+  <h3>8. Et l’intelligence artificielle ?</h3>
+  <p>J’utilise des outils d’intelligence artificielle, et je préfère le dire clairement. Ils m’aident surtout à :</p>
+  <ul>
+    <li>créer le design et les visuels du site et des réseaux sociaux ;</li>
+    <li>construire et réorganiser le site ;</li>
+    <li>chercher des sources, relire et mettre en forme certains contenus.</li>
+  </ul>
+  <p>Mais il y a une bonne manière de s’en servir, et voici la mienne :</p>
+  <ul>
+    <li>Mon histoire et mes textes partent toujours de mes mots et de mon vécu. Quand l’IA m’aide à écrire, je relis, je corrige et j’assume chaque phrase.</li>
+    <li>Chaque information, chiffre ou source suggéré par une IA est vérifié avant d’être publié.</li>
+    <li>Aucune photo de personne générée par une IA n’est présentée comme réelle. Les photos de moi sont de vraies photos.</li>
+    <li>Tes lettres, tes messages et tes données personnelles ne sont jamais confiés à un outil d’IA.</li>
+    <li>Une IA ne donne pas de conseil psychologique sur ce site, et ne répond pas à ta place à ce que tu m’écris.</li>
+  </ul>
+  <p class="callout">L’IA est un outil, comme un appareil photo ou un logiciel de montage. <strong style="color:var(--clay)">Ce qui est publié ici reste sous ma responsabilité.</strong></p>
+
+  <div class="card stack" style="margin-top:26px">
+    <h3 style="margin-top:0">Une question, une correction ?</h3>
+    <p class="muted small">contact@moipsy.org</p>
+    <div class="links"><a class="btn" href="mailto:contact@moipsy.org?subject=La%20charte%20de%20Moi%2C%20psy%20%3F">Écrire à Ange</a></div>
+  </div>
+  <p class="small muted" style="margin-top:14px" id="charteMaj">Dernière mise à jour : décembre 2026.</p>
+</section>
+
+<!-- ============ CONFIDENTIALITÉ ============ -->
+<section class="view ch" id="v-confidentialite">
+  <a class="back" href="#charte">← La charte</a>
+  <h2>Confidentialité et cookies</h2>
+  <p class="pledge" style="margin-top:14px">Ce que « Moi, psy ? » fait de tes données, en clair : très peu de choses, et jamais rien dans ton dos.</p>
+
+  <h3>1. Qui est responsable ?</h3>
+  <p>Ange Makadi, créatrice de « Moi, psy ? ». Pour toute question sur tes données : <a href="mailto:contact@moipsy.org?subject=Mes%20donn%C3%A9es%20sur%20Moi%2C%20psy%20%3F" style="color:var(--clay)">contact@moipsy.org</a>.</p>
+
+  <h3>2. Les cookies</h3>
+  <ul>
+    <li><strong>Le site ne dépose aucun cookie</strong> : ni cookie publicitaire, ni cookie de mesure d’audience, ni cookie de réseau social.</li>
+    <li>Il n’y a pas de compte à créer et pas de publicité.</li>
+    <li>Les polices d’écriture sont hébergées sur le site lui-même : ton navigateur ne contacte pas de service extérieur pour les afficher.</li>
+  </ul>
+
+  <h3>3. Ce qui reste sur ton téléphone</h3>
+  <p>Pour que certaines rubriques fonctionnent, ton navigateur garde quelques informations <strong>sur ton appareil uniquement</strong>. Elles ne sont jamais envoyées, ni à Ange, ni à personne :</p>
+  <ul>
+    <li>les lettres que tu déposes dans Mukanda ;</li>
+    <li>ton historique de Météo ya motema ;</li>
+    <li>les lectures que tu as partagées ;</li>
+    <li>une copie des pages du site, pour qu’il s’ouvre plus vite et même sans connexion.</li>
+  </ul>
+  <p>Tu peux tout effacer à tout moment : avec le bouton « Effacer mon historique » de la Météo, ou en supprimant les données du site dans les réglages de ton navigateur.</p>
+
+  <h3>4. Ce que tu choisis de m’envoyer</h3>
+  <p>Quand tu t’inscris à la newsletter, proposes une expression, partages une lecture ou demandes à échanger, ton application e-mail s’ouvre avec un message déjà écrit. Si tu l’envoies, je reçois ce message et ton adresse e-mail dans la boîte contact@moipsy.org, hébergée par Zoho Mail.</p>
+  <ul>
+    <li>Je les utilise uniquement pour te répondre, t’envoyer la newsletter ou préparer une publication que tu as proposée.</li>
+    <li>Rien n’est publié sans ton accord, et une publication peut rester anonyme.</li>
+    <li>Je ne vends, ne loue et ne partage jamais tes coordonnées.</li>
+    <li>Je ne confie jamais tes messages ni tes coordonnées à un outil d’intelligence artificielle.</li>
+    <li>Je garde ces messages le temps nécessaire pour y répondre ; pour la newsletter, jusqu’à ta désinscription.</li>
+  </ul>
+
+  <h3>5. L’hébergement du site</h3>
+  <p>Le site est hébergé par Vercel. Comme tout hébergeur, Vercel peut enregistrer des informations techniques sur les visites (adresse IP, type de navigateur) pour assurer la sécurité et le bon fonctionnement du site. <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener" style="color:var(--clay)">Politique de confidentialité de Vercel ↗</a></p>
+
+  <h3>6. Les liens vers d’autres sites</h3>
+  <p>Quand tu cliques vers Ausha, Instagram, Facebook, X, WhatsApp ou une source, tu quittes « Moi, psy ? ». Ces sites ont leurs propres règles et peuvent déposer leurs propres cookies.</p>
+
+  <h3>7. Tes droits</h3>
+  <p>Tu peux à tout moment demander à consulter, corriger ou supprimer les informations que tu m’as envoyées, ou t’opposer à leur utilisation. Il suffit de m’écrire. Ces droits sont prévus par le Code du numérique de la RDC (ordonnance-loi n° 23/010 du 13 mars 2023) et, pour les personnes qui vivent dans l’Union européenne, par le RGPD.</p>
+
+  <h3>8. Ce qui pourra changer</h3>
+  <p>Si un jour j’ajoute un outil de mesure d’audience ou un service de newsletter, cette page sera mise à jour avant. Et si un outil a besoin de cookies, le site te demandera d’abord ton accord.</p>
+
+  <p class="small muted" style="margin-top:22px">Dernière mise à jour : 12 décembre 2026.</p>
+</section>
+
 <!-- ============ BESOIN D’EN PARLER ? ============ -->
 <style>
 .door{display:grid;gap:10px}
@@ -353,7 +498,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
   <form class="card door" id="parler-echanger" style="margin-top:12px">
     <p class="num">2</p>
     <h3>Je souhaite échanger</h3>
-    <p class="muted">Propose un sujet de discussion, ou dis-nous si tu aimerais participer à un épisode de « Moi, psy ? ».</p>
+    <p class="muted">Propose un sujet de discussion, ou dis-nous si tu aimerais participer à un épisode de « Moi, psy ? ».</p>
     <div class="chips" id="exType" role="group" aria-label="Type de demande">
       <button type="button" class="chip" data-v="Proposer un sujet" aria-pressed="true">Proposer un sujet</button>
       <button type="button" class="chip" data-v="Participer à un épisode" aria-pressed="false">Participer à un épisode</button>
@@ -380,10 +525,10 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
   <article class="card door" id="parler-aide" style="margin-top:12px">
     <p class="num">3</p>
     <h3>J’ai besoin d’aide</h3>
-    <p class="muted">« Moi, psy ? » est un espace d’écoute, pas un lieu de soin : on ne propose pas de consultation ici. Ces structures spécialisées en santé mentale peuvent t’accueillir.</p>
+    <p class="muted">« Moi, psy ? » est un espace d’écoute, pas un lieu de soin : on ne propose pas de consultation ici. Ces structures spécialisées en santé mentale peuvent t’accueillir.</p>
     <p class="small" style="border-left:2px solid var(--terra);padding-left:10px">Si tu te sens en danger maintenant, va aux urgences de l’hôpital le plus proche ou demande à une personne de confiance de t’y accompagner.</p>
     <div id="structs"></div>
-    <p class="small muted">Parler à un médecin de ton centre de santé, à une personne de confiance ou à un proche est aussi un premier pas. Informations publiques, à vérifier avant de te déplacer.</p>
+    <p class="small muted"><a href="#charte" style="color:var(--clay)">Lire la charte</a> · Parler à un médecin de ton centre de santé, à une personne de confiance ou à un proche est aussi un premier pas. Informations publiques, à vérifier avant de te déplacer.</p>
   </article>
 </section>
 
@@ -414,7 +559,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
   <div class="ange-hero">
     <img src="ange-portrait.jpg" alt="Ange Makadi, en kimono en wax rouge, prend un selfie dans un miroir" width="750" height="1000">
     <h2>Coucou, moi c’est Makadi !</h2>
-    <p class="intro">Derrière « Moi, psy ? », il y a une personne curieuse, émotive, parfois indécise, qui aime comprendre les autres et qui a longtemps essayé de mieux se comprendre elle-même. La psychologie est entrée dans ma vie bien avant que je sache qu’elle deviendrait une passion.</p>
+    <p class="intro">Derrière « Moi, psy ? », il y a une personne curieuse, émotive, parfois indécise, qui aime comprendre les autres et qui a longtemps essayé de mieux se comprendre elle-même. La psychologie est entrée dans ma vie bien avant que je sache qu’elle deviendrait une passion.</p>
   </div>
   <h3 style="margin-top:28px">Faisons connaissance</h3>
   <p data-recit-inline="intro" style="font-family:var(--serif);font-style:italic;color:var(--clay);font-size:18px;margin-top:6px"></p>
@@ -453,13 +598,13 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
     </article>
     <article class="step">
       <p class="when">De l’écrit à l’audio</p>
-      <h3>… à « Moi, psy ? »</h3>
+      <h3>… à « Moi, psy ? »</h3>
       <div class="txt" data-recit="podcast"></div>
       <figure class="duo">
         <img src="ange-landila.jpg" alt="Ange lors d’un événement, devant des kakémonos" width="750" height="1000" loading="lazy">
         <img src="ange-objets.jpg" alt="Casque audio, lunettes, un livre de Dany Laferrière et un éventail en tissu wax" width="750" height="1000" loading="lazy">
       </figure>
-      <figure><img class="wide" src="moipsy-banniere.jpg" alt="Bannière « Moi, psy ? », le podcast de la psychologie du quotidien, présenté par Ange Makadi" width="1200" height="203" loading="lazy" style="border-radius:12px"></figure>
+      <figure><img class="wide" src="moipsy-banniere.jpg" alt="Bannière « Moi, psy ? », le podcast de la psychologie du quotidien, présenté par Ange Makadi" width="1200" height="203" loading="lazy" style="border-radius:12px"></figure>
     </article>
     <article class="step">
       <p class="when">Et maintenant</p>
@@ -471,12 +616,12 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
   <p data-recit-inline="fin" style="font-family:var(--serif);font-size:24px;line-height:1.25;text-align:center;margin:0 0 28px;text-wrap:balance"></p>
   <div class="card stack">
     <h3>Écrire à Ange</h3>
-    <p class="muted small">marieange.makadi@gmail.com</p>
-    <div class="links"><a class="btn" href="mailto:marieange.makadi@gmail.com">Envoyer un e-mail</a></div>
+    <p class="muted small">contact@moipsy.org</p>
+    <div class="links"><a class="btn" href="mailto:contact@moipsy.org">Envoyer un e-mail</a></div>
   </div>
   <div class="nl-slot" style="margin-top:12px"></div>
   <div class="social-slot" style="margin-top:12px"></div>
-  <p class="small muted" style="margin-top:18px">« Moi, psy ? » est un espace d’écoute, pas un lieu de soin.</p>
+  <p class="small muted" style="margin-top:18px">« Moi, psy ? » est un espace d’écoute, pas un lieu de soin. <a href="#charte" style="color:var(--clay)">Lire la charte</a></p>
 </section>
 
 </div>
@@ -513,6 +658,8 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
       <a href="#meteo">Météo ya motema <span>→</span></a>
       <a href="#explorer">Explorer <span>→</span></a>
       <a href="#episodes">Écouter le podcast <span>→</span></a>
+      <a href="#charte">La charte de « Moi, psy ? » <span>→</span></a>
+      <a href="#confidentialite">Confidentialité et cookies <span>→</span></a>
     </nav>
     <button class="btn ghost" id="menuClose" style="width:100%;margin-top:12px">Fermer</button>
   </div>
@@ -523,7 +670,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
     <h3 id="iosT">Installer sur iPhone</h3>
     <p>1. Touche le bouton <strong>Partager</strong> de Safari.</p>
     <p>2. Choisis <strong>Sur l’écran d’accueil</strong>.</p>
-    <p>3. Touche <strong>Ajouter</strong>. « Moi, psy ? » s’ouvre ensuite comme une app.</p>
+    <p>3. Touche <strong>Ajouter</strong>. « Moi, psy ? » s’ouvre ensuite comme une app.</p>
     <button class="btn" id="iosClose">J’ai compris</button>
   </div>
 </div>
@@ -533,7 +680,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 {
 const C = window.CONTENU || {};
 // ================= À MODIFIER FACILEMENT =================
-const EMAIL = 'marieange.makadi@gmail.com';
+const EMAIL = 'contact@moipsy.org';
 const ECOUTE = 'https://smartlink.ausha.co/moi-psy';
 const RESEAUX = [
   { n: 'Instagram', u: 'https://www.instagram.com/moipsy_podcast/' },
@@ -547,7 +694,7 @@ const NEWSLETTER_URL = ''; // adresse d’un formulaire Brevo/Mailchimp ; vide =
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nb = t => String(t).replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ');
+const nb = t => String(t).replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ');
 const paras = t => String(t || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(nb(p.trim()))}</p>`).join('');
 const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
@@ -562,7 +709,7 @@ const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août'
 const fDate = iso => { if (!iso) return ''; const d = new Date(iso + 'T12:00'); return isNaN(d) ? esc(iso) : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); };
 const shareRow = (titre, hash) => {
   const url = location.origin + location.pathname + '#' + hash;
-  const txt = encodeURIComponent(titre + ' — Moi, psy ?');
+  const txt = encodeURIComponent(titre + ' — Moi, psy ?');
   return `<div class="share"><a href="https://wa.me/?text=${txt}%20${encodeURIComponent(url)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://x.com/intent/post?text=${txt}&url=${encodeURIComponent(url)}" target="_blank" rel="noopener">X</a><button type="button" data-copy="${esc(url)}">Copier le lien</button></div>`;
 };
 document.addEventListener('click', async e => {
@@ -609,15 +756,15 @@ let hi = 0;
 setInterval(() => { hi = (hi + 1) % hellos.length; $('#greet').textContent = hellos[hi]; }, 3200);
 $$('.listen').forEach(el => { el.innerHTML = `<a class="btn" href="${esc(ECOUTE)}" target="_blank" rel="noopener">▶ Écouter sur ta plateforme</a>`; });
 
-const socialHtml = `<div class="card stack"><h3>Suivre « Moi, psy ? »</h3><div class="links">${RESEAUX.filter(r => r.u).map(r => `<a class="btn ghost" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a>`).join('')}<a class="btn ghost" href="${esc(ECOUTE)}" target="_blank" rel="noopener">Podcast</a></div></div>`;
+const socialHtml = `<div class="card stack"><h3>Suivre « Moi, psy ? »</h3><div class="links">${RESEAUX.filter(r => r.u).map(r => `<a class="btn ghost" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a>`).join('')}<a class="btn ghost" href="${esc(ECOUTE)}" target="_blank" rel="noopener">Podcast</a></div></div>`;
 $$('.social-slot').forEach(el => { el.innerHTML = socialHtml; });
 
 const nlHtml = `<form class="card stack nl-form">
-  <div><p class="kicker">Newsletter</p><h3 style="margin-top:4px">La lettre de « Moi, psy ? »</h3>
+  <div><p class="kicker">Newsletter</p><h3 style="margin-top:4px">La lettre de « Moi, psy ? »</h3>
   <p class="muted" style="margin-top:6px">Les nouveaux épisodes, les découvertes et les rendez-vous, directement dans ta boîte mail.</p></div>
   <div><label>Ton e-mail</label><input type="email" name="email" required autocomplete="email" placeholder="prenom@exemple.com"></div>
   <div><label>Prénom (facultatif)</label><input type="text" name="prenom" maxlength="40" autocomplete="given-name"></div>
-  <label class="check"><input type="checkbox" name="ok" required> J’accepte de recevoir la newsletter de « Moi, psy ? ». Désinscription possible à tout moment.</label>
+  <label class="check"><input type="checkbox" name="ok" required> J’accepte de recevoir la newsletter de « Moi, psy ? ». Désinscription possible à tout moment. <a href="#confidentialite" style="color:var(--clay)">Confidentialité</a></label>
   <button class="btn" type="submit">Je m’inscris</button>
   <p class="small muted nl-ok" role="status"></p>
 </form>`;
@@ -629,7 +776,7 @@ $$('.nl-form').forEach(f => f.addEventListener('submit', async e => {
     try { await fetch(NEWSLETTER_URL, { method: 'POST', mode: 'no-cors', body: new FormData(f) }); ok.textContent = 'Merci, ton inscription est bien enregistrée !'; f.reset(); }
     catch (err) { ok.textContent = 'Oups, l’inscription n’a pas marché. Réessaie dans un instant.'; }
   } else {
-    mail('Inscription à la newsletter « Moi, psy ? »', `Bonjour Ange,\n\nJe souhaite recevoir la newsletter de « Moi, psy ? ».\n\nE-mail : ${email}\nPrénom : ${prenom || '—'}\n\nJ’accepte de recevoir la newsletter et je sais que je peux me désinscrire à tout moment.`);
+    mail('Inscription à la newsletter « Moi, psy ? »', `Bonjour Ange,\n\nJe souhaite recevoir la newsletter de « Moi, psy ? ».\n\nE-mail : ${email}\nPrénom : ${prenom || '—'}\n\nJ’accepte de recevoir la newsletter et je sais que je peux me désinscrire à tout moment.`);
     ok.textContent = 'Ton application e-mail s’ouvre : envoie le message pour confirmer ton inscription.';
   }
 }));
@@ -703,10 +850,10 @@ $('#res').addEventListener('click', e => {
 });
 $('#histClear').addEventListener('click', () => { store.set(histKey, []); renderHist(); });
 
-$('#exprs').innerHTML = (C.expressions || []).map(x => `<article class="card"><p class="expr">« ${esc(x.expression)} »</p>${x.langue ? `<p style="margin-top:8px"><span class="tag">${esc(x.langue)}</span>${x.lieu ? `<span class="tag">${esc(x.lieu)}</span>` : ''}</p>` : ''}<p style="margin-top:10px">${esc(nb(x.sens))}</p>${x.contexte ? `<p class="small muted" style="margin-top:6px">${esc(x.contexte)}</p>` : ''}</article>`).join('');
+$('#exprs').innerHTML = (C.expressions || []).map(x => `<article class="card"><p class="expr">« ${esc(x.expression)} »</p>${x.langue ? `<p style="margin-top:8px"><span class="tag">${esc(x.langue)}</span>${x.lieu ? `<span class="tag">${esc(x.lieu)}</span>` : ''}</p>` : ''}<p style="margin-top:10px">${esc(nb(x.sens))}</p>${x.contexte ? `<p class="small muted" style="margin-top:6px">${esc(x.contexte)}</p>` : ''}</article>`).join('');
 $('#exprForm').addEventListener('submit', e => {
   e.preventDefault();
-  mail('« On dit ça comment ? » : une expression à proposer', `Bonjour Ange,\n\nVoici une expression pour « On dit ça comment ? » :\n\nExpression : ${$('#exE').value.trim()}\nLangue : ${$('#exL').value}\nCe qu’elle veut dire : ${$('#exS').value.trim()}\nQuand on l’emploie : ${$('#exC').value.trim() || '—'}\nVille ou province : ${$('#exV').value.trim() || '—'}`);
+  mail('« On dit ça comment ? » : une expression à proposer', `Bonjour Ange,\n\nVoici une expression pour « On dit ça comment ? » :\n\nExpression : ${$('#exE').value.trim()}\nLangue : ${$('#exL').value}\nCe qu’elle veut dire : ${$('#exS').value.trim()}\nQuand on l’emploie : ${$('#exC').value.trim() || '—'}\nVille ou province : ${$('#exV').value.trim() || '—'}`);
   $('#exprOk').classList.add('show'); e.target.reset();
 });
 
@@ -781,7 +928,7 @@ let tuSel = 'Tous';
 const tuCard = (t, old) => `<article class="card${old ? ' expired' : ''}"><p><span class="tag">${esc(t.type || 'Opportunité')}</span>${t.pays ? `<span class="tag">${esc(t.pays)}</span>` : ''}${old ? '<span class="tag">Expirée</span>' : ''}</p><h3 style="margin-top:8px;font-size:19px">${esc(t.titre)}</h3>${t.organisme ? `<p class="small muted" style="margin-top:4px">${esc(t.organisme)}</p>` : ''}${t.public ? `<p class="small" style="margin-top:6px"><strong>Pour qui :</strong> ${esc(t.public)}</p>` : ''}${t.criteres ? `<p class="small" style="margin-top:4px"><strong>Critères :</strong> ${esc(t.criteres)}</p>` : ''}${t.limite ? `<p class="small" style="margin-top:4px;color:var(--clay)"><strong>Date limite :</strong> ${fDate(t.limite)}</p>` : ''}${t.lien && !old ? `<a class="btn ghost sm" style="margin-top:10px" href="${esc(t.lien)}" target="_blank" rel="noopener">Lien officiel</a>` : ''}${old ? '' : shareRow(t.titre, 'r-tuyaux')}</article>`;
 const renderTu = () => {
   $('#v-r-tuyaux').innerHTML = head(R_('tuyaux')) + (tuOpen.length ? `<div class="chips" style="margin-top:16px" data-f="tu">${tuPays.map(p => `<button class="chip" data-p="${esc(p)}" aria-pressed="${p === tuSel}">${esc(p)}</button>`).join('')}</div><div class="stack" style="margin-top:12px">${tuOpen.filter(t => tuSel === 'Tous' || t.pays === tuSel).map(t => tuCard(t)).join('')}</div>`
-    : empty('Les bons tuyaux arrivent bientôt. Tu en as un à faire circuler ?', `<a class="btn ghost sm" href="mailto:${EMAIL}?subject=${encodeURIComponent('Un tuyau pour Moi, psy ?')}">Le partager avec Ange</a>`))
+    : empty('Les bons tuyaux arrivent bientôt. Tu en as un à faire circuler ?', `<a class="btn ghost sm" href="mailto:${EMAIL}?subject=${encodeURIComponent('Un tuyau pour Moi, psy ?')}">Le partager avec Ange</a>`))
     + (tuOld.length ? `<details style="margin-top:16px"><summary class="kicker">Archives : opportunités expirées (${tuOld.length})</summary><div class="stack" style="margin-top:10px">${tuOld.map(t => tuCard(t, true)).join('')}</div></details>` : '');
 };
 renderTu();
@@ -819,9 +966,9 @@ $('#readForm').addEventListener('submit', e => {
   if (!r.titre) return;
   const mine = store.get('mp-lectures', []); mine.unshift(r); store.set('mp-lectures', mine); renderReads();
   $('#readOk').classList.add('show'); e.target.reset();
-  mail('Ma lecture pour « Moi, psy ? »', `Bonjour Ange,\n\nVoici ma lecture à partager :\n\nLivre : ${r.titre}\nAuteur ou autrice : ${r.auteur || '—'}\nCe qu’il m’a apporté : ${r.why || '—'}\nMa musique favorite : ${r.musique || '—'}\nSignature : ${r.nom || 'Anonyme'}`);
+  mail('Ma lecture pour « Moi, psy ? »', `Bonjour Ange,\n\nVoici ma lecture à partager :\n\nLivre : ${r.titre}\nAuteur ou autrice : ${r.auteur || '—'}\nCe qu’il m’a apporté : ${r.why || '—'}\nMa musique favorite : ${r.musique || '—'}\nSignature : ${r.nom || 'Anonyme'}`);
 });
-// 8. Masano : « Idée reçue ou pas ? »
+// 8. Masano : « Idée reçue ou pas ? »
 const QUIZ = [
   { q: 'Aller voir un psy, c’est pour les fous.', a: 'On consulte pour un deuil, du stress, une rupture, ou simplement pour mieux se comprendre. Prendre soin de sa tête, c’est comme prendre soin de son corps.' },
   { q: 'Parler de ses problèmes, c’est être faible.', a: 'Mettre des mots sur ce qu’on vit demande du courage. C’est souvent le premier pas pour aller mieux.' },
@@ -833,11 +980,11 @@ let qi = 0, qs = 0;
 const renderQuiz = () => {
   const box = $('#quiz');
   if (qi >= QUIZ.length) {
-    box.innerHTML = `<p class="kicker">Résultat</p><p class="score" style="margin-top:8px">${qs} / ${QUIZ.length}</p><p style="margin-top:8px">${qs === QUIZ.length ? 'Bravo ! Tu as démonté toutes les idées reçues.' : 'Toutes ces phrases étaient des idées reçues. Maintenant, tu sais pourquoi !'}</p><button class="btn" id="qAgain" style="margin-top:14px">Recommencer</button>${shareRow('J’ai joué à « Idée reçue ou pas ? » sur Moi, psy ?', 'r-masano')}`;
+    box.innerHTML = `<p class="kicker">Résultat</p><p class="score" style="margin-top:8px">${qs} / ${QUIZ.length}</p><p style="margin-top:8px">${qs === QUIZ.length ? 'Bravo ! Tu as démonté toutes les idées reçues.' : 'Toutes ces phrases étaient des idées reçues. Maintenant, tu sais pourquoi !'}</p><button class="btn" id="qAgain" style="margin-top:14px">Recommencer</button>${shareRow('J’ai joué à « Idée reçue ou pas ? » sur Moi, psy ?', 'r-masano')}`;
     return;
   }
   const x = QUIZ[qi];
-  box.innerHTML = `<p class="kicker">Question ${qi + 1} / ${QUIZ.length}</p><p style="font-family:var(--serif);font-size:22px;line-height:1.3;margin-top:10px">« ${esc(nb(x.q))} »</p><div class="opt" style="margin-top:14px"><button class="btn ghost" data-r="vrai">C’est vrai</button><button class="btn ghost" data-r="faux">Idée reçue</button></div><div class="fb" id="fb"></div>`;
+  box.innerHTML = `<p class="kicker">Question ${qi + 1} / ${QUIZ.length}</p><p style="font-family:var(--serif);font-size:22px;line-height:1.3;margin-top:10px">« ${esc(nb(x.q))} »</p><div class="opt" style="margin-top:14px"><button class="btn ghost" data-r="vrai">C’est vrai</button><button class="btn ghost" data-r="faux">Idée reçue</button></div><div class="fb" id="fb"></div>`;
 };
 $('#v-r-masano').innerHTML = head(R_('masano')) + `<article class="card quiz" style="margin-top:16px"><h3>Idée reçue ou pas ?</h3><p class="small muted" style="margin-top:4px">Lis la phrase, puis choisis.</p><div id="quiz" style="margin-top:14px"></div></article>` + `<div class="card soon" style="margin-top:12px"><p class="kicker">Bientôt</p><p style="margin-top:6px">Devinettes, mots croisés et petits défis.</p></div>`;
 renderQuiz();
@@ -885,7 +1032,7 @@ $('#parler-echanger').addEventListener('submit', e => {
   e.preventDefault();
   const type = $('#exType [aria-pressed=true]').dataset.v;
   const dispo = $$('#exDispo [aria-pressed=true]').map(b => b.textContent).join(', ') || '—';
-  mail(`« Moi, psy ? » : ${type}`, `Bonjour Ange,\n\n${type}\n\n${$('#exMsg').value.trim()}\n\nPrénom ou pseudo : ${$('#exNom').value.trim() || '—'}\nContact : ${$('#exContact').value.trim()}\nDisponibilités : ${dispo}\n\nJ’accepte que ces coordonnées servent uniquement à me recontacter à ce sujet.`);
+  mail(`« Moi, psy ? » : ${type}`, `Bonjour Ange,\n\n${type}\n\n${$('#exMsg').value.trim()}\n\nPrénom ou pseudo : ${$('#exNom').value.trim() || '—'}\nContact : ${$('#exContact').value.trim()}\nDisponibilités : ${dispo}\n\nJ’accepte que ces coordonnées servent uniquement à me recontacter à ce sujet.`);
   $('#echOk').classList.add('show');
 });
 
